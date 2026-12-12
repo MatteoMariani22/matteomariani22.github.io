@@ -1,0 +1,45 @@
+<app-header></app-header>
+
+<main class="prototype-page">
+  <section class="prototype-content" aria-labelledby="prototype-title">
+    <a class="back-link" href="/#portfolio" (click)="backToPortfolio($event)">
+      <span aria-hidden="true">&larr;</span>
+      Back to portfolio
+    </a>
+
+    <div class="prototype-heading">
+      <p class="prototype-eyebrow">{{ eyebrow }}</p>
+      <span class="prototype-index">{{ index }}</span>
+      <h1 id="prototype-title">{{ title }}</h1>
+      <p class="prototype-description">{{ description }}</p>
+    </div>
+
+    <div class="prototype-preview" [class.image-only]="!isEcommerce && image !== ''">
+      <div class="preview-window">
+        <div class="preview-bar">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span class="preview-address">{{ urlexample }}</span>
+        </div>
+        <div class="preview-body" [class.work-in-progress-state]="workInProgress">
+          @if (isEcommerce) {
+            <app-ecommerce />
+          } @else if (image != '') {
+            <img class="project-image" [src]="'/assets/projects/' + image" [alt]="altImage" />
+          } @else if (workInProgress) {
+            <div class="work-in-progress">
+              <span class="work-in-progress-mark" aria-hidden="true">✳</span>
+              <p>Work in progress</p>
+              <span class="work-in-progress-caption">Something good is taking shape</span>
+            </div>
+          } @else if (body != '') {
+            {{ body }}
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

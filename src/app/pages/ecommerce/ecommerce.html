@@ -1,0 +1,182 @@
+<div class="shop" id="shop-top">
+  <div class="announcement">A little more thoughtful. A little less ordinary. <span>Complimentary shipping over €100</span></div>
+
+  <header class="shop-header">
+    <a class="shop-brand" href="#shop-top" (click)="navigateToSection($event, 'shop-top', 'All')" aria-label="Studio Goods home">studio<span>goods</span><i>.</i></a>
+    <nav class="shop-nav" aria-label="Shop navigation">
+      <a href="#collection" (click)="navigateToSection($event, 'collection', 'All')">Shop all</a>
+      <a href="#collection" (click)="navigateToSection($event, 'collection', 'Home')">Home</a>
+      <a href="#collection" (click)="navigateToSection($event, 'collection', 'Tech')">Everyday tech</a>
+      <a href="#story" (click)="navigateToSection($event, 'story')">Our approach</a>
+    </nav>
+    <button class="bag-button" type="button" (click)="openCart()" aria-label="Open shopping bag">
+      Bag <span>{{ cartCount() }}</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Objects for the everyday</p>
+        <h1>Good things.<br /><em>Made to stay.</em></h1>
+        <p class="hero-description">Considered essentials for slower mornings, lighter living, and everything in between.</p>
+        <a class="button button-dark" href="#collection" (click)="navigateToSection($event, 'collection', 'All')">Explore the collection <span aria-hidden="true">↘</span></a>
+        <div class="hero-note"><span class="note-stars">★★★★★</span> Thoughtfully selected. Always useful.</div>
+      </div>
+      <div class="hero-art" aria-label="A calm, sunlit still life of everyday objects" role="img">
+        <div class="sun"></div>
+        <div class="art-shelf"></div>
+        <div class="art-vase"><span></span></div>
+        <div class="art-book book-one"></div>
+        <div class="art-book book-two"></div>
+        <div class="art-lamp"><span></span><i></i></div>
+        <div class="art-caption">The Sunday edit · 01</div>
+      </div>
+      <span class="hero-index">01 — 06</span>
+    </section>
+
+    <section class="collection section-shell" id="collection" aria-labelledby="collection-title">
+      <div class="section-topline">
+        <div>
+          <p class="eyebrow">The good stuff</p>
+          <h2 id="collection-title">Find your everyday favourite.</h2>
+        </div>
+        <p class="collection-count">01 / 06 — Curated essentials</p>
+      </div>
+
+      <div class="collection-controls">
+        <div class="category-list" aria-label="Filter products by category">
+          @for (category of categories; track category) {
+            <button type="button" [class.active]="activeCategory() === category" (click)="selectCategory(category)">
+              {{ category }}
+            </button>
+          }
+        </div>
+        <span class="showing-count">Showing {{ visibleProducts().length }} pieces</span>
+      </div>
+
+      <div class="product-grid">
+        @for (product of visibleProducts(); track product.id) {
+          <article class="product-card">
+            <div class="product-art" [style.--product-color]="product.color">
+              @if (product.badge) {
+                <span class="product-badge">{{ product.badge }}</span>
+              }
+              <span class="product-object" [class]="'product-object object-' + product.id" aria-hidden="true">{{ product.visual }}</span>
+              <button class="quick-add" type="button" (click)="addToCart(product)" [attr.aria-label]="'Add ' + product.name + ' to bag'">
+                <span aria-hidden="true">+</span> Add to bag
+              </button>
+            </div>
+            <div class="product-info">
+              <div><h3>{{ product.name }}</h3><p>{{ product.description }}</p></div>
+              <span class="product-price">{{ formatPrice(product.price) }}</span>
+            </div>
+          </article>
+        }
+      </div>
+      <p class="notice" aria-live="polite">{{ notice() }}</p>
+    </section>
+
+    <section class="story" id="story">
+      <p class="eyebrow">A little more considered</p>
+      <h2>Less, but <em>better.</em></h2>
+      <p>We look for the pieces that earn their place: thoughtful materials, honest design, and the kind of quality you notice every day.</p>
+      <a href="#collection" (click)="navigateToSection($event, 'collection', 'All')">Meet your new favourites <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="shop-footer">
+    <a class="shop-brand" href="#shop-top" (click)="navigateToSection($event, 'shop-top', 'All')">studio<span>goods</span><i>.</i></a>
+    <span>A demo store — made for exploring.</span>
+    <a routerLink="/" fragment="portfolio">Back to portfolio ↗</a>
+  </footer>
+
+  @if (cartOpen()) {
+    <div class="overlay" (click)="closeOverlays()">
+      <aside class="side-panel cart-panel" aria-labelledby="cart-title" (click)="$event.stopPropagation()">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Your selection</p><h2 id="cart-title">Your bag <span>({{ cartCount() }})</span></h2></div>
+          <button class="icon-button" type="button" (click)="closeOverlays()" aria-label="Close bag">×</button>
+        </div>
+
+        @if (cartItems().length === 0) {
+          <div class="empty-cart"><span aria-hidden="true">✳</span><h3>A good place to start.</h3><p>Your bag is waiting for something lovely.</p><button class="button button-dark" type="button" (click)="closeOverlays()">Explore the collection</button></div>
+        } @else {
+          <div class="cart-items">
+            @for (item of cartItems(); track item.product.id) {
+              <article class="cart-item">
+                <div class="cart-product-art" [style.--product-color]="item.product.color"><span>{{ item.product.visual }}</span></div>
+                <div class="cart-product-info"><h3>{{ item.product.name }}</h3><p>{{ formatPrice(item.product.price) }}</p>
+                  <div class="quantity-control">
+                    <button type="button" (click)="changeQuantity(item.product.id, -1)" [attr.aria-label]="'Remove one ' + item.product.name">−</button>
+                    <span>{{ item.quantity }}</span>
+                    <button type="button" (click)="changeQuantity(item.product.id, 1)" [attr.aria-label]="'Add one ' + item.product.name">+</button>
+                  </div>
+                </div>
+                <strong>{{ formatPrice(item.product.price * item.quantity) }}</strong>
+              </article>
+            }
+          </div>
+          <div class="cart-summary">
+            <p><span>Subtotal</span><span>{{ formatPrice(subtotal()) }}</span></p>
+            <p><span>Shipping</span><span>{{ shipping() === 0 ? 'Complimentary' : formatPrice(shipping()) }}</span></p>
+            <p class="summary-total"><span>Total</span><strong>{{ formatPrice(total()) }}</strong></p>
+            <button class="button button-dark checkout-button" type="button" (click)="startCheckout()">Continue to checkout <span aria-hidden="true">→</span></button>
+            <small>Demo checkout only — no real payment will be taken.</small>
+          </div>
+        }
+      </aside>
+    </div>
+  }
+
+  @if (checkoutOpen()) {
+    <div class="overlay" (click)="closeOverlays()">
+      <section class="checkout-panel" aria-labelledby="checkout-title" (click)="$event.stopPropagation()">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Almost yours</p><h2 id="checkout-title">{{ orderPlaced() ? 'Order received' : 'Checkout' }}</h2></div>
+          <button class="icon-button" type="button" (click)="closeOverlays()" aria-label="Close checkout">×</button>
+        </div>
+
+        @if (orderPlaced()) {
+          <div class="order-success">
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <h3>That was easy.</h3>
+            <p>Your demo order is confirmed. No payment was processed and no details were saved.</p>
+            <button class="button button-dark" type="button" (click)="closeOverlays()">Back to the shop</button>
+          </div>
+        } @else {
+          <form class="checkout-form" (submit)="placeOrder($event)">
+            <div class="checkout-total"><span>Order total</span><strong>{{ formatPrice(total()) }}</strong></div>
+            <label class="field-label">Your name<input name="name" autocomplete="name" placeholder="Alex Morgan" required /></label>
+            <label class="field-label">Email address<input name="email" type="email" autocomplete="email" placeholder="alex@example.com" required /></label>
+
+            <fieldset class="payment-options">
+              <legend>Choose how to pay</legend>
+              <button type="button" class="payment-option" [class.selected]="paymentMethod() === 'card'" [attr.aria-pressed]="paymentMethod() === 'card'" (click)="paymentMethod.set('card')">
+                <span class="radio-dot"></span><span>Credit or debit card</span><span class="payment-logos">VISA · MC</span>
+              </button>
+              <button type="button" class="payment-option" [class.selected]="paymentMethod() === 'paypal'" [attr.aria-pressed]="paymentMethod() === 'paypal'" (click)="paymentMethod.set('paypal')">
+                <span class="radio-dot"></span><span class="paypal-wordmark">PayPal</span><span class="payment-subtext">Demo option</span>
+              </button>
+            </fieldset>
+
+            @if (paymentMethod() === 'card') {
+              <div class="card-fields">
+                <label class="field-label">Card number<input name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" required /></label>
+                <div class="field-row">
+                  <label class="field-label">Expiry date<input name="expiry" autocomplete="cc-exp" placeholder="MM / YY" required /></label>
+                  <label class="field-label">Security code<input name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" required /></label>
+                </div>
+              </div>
+            } @else {
+              <div class="paypal-note">You selected PayPal. This demo will not redirect or connect to a real account.</div>
+            }
+
+            <p class="demo-disclaimer">Demo only. Payment details are not sent, stored, or processed.</p>
+            <button class="button button-dark checkout-button" type="submit">Place demo order · {{ formatPrice(total()) }}</button>
+          </form>
+        }
+      </section>
+    </div>
+  }
+</div>
