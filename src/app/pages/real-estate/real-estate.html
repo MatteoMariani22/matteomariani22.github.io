@@ -1,0 +1,253 @@
+<div class="estate" id="estate-top">
+  <header class="estate-header">
+    <a
+      class="estate-brand"
+      href="#estate-top"
+      (click)="navigateToSection($event, 'estate-top')"
+      aria-label="Casa Chiara, pagina iniziale"
+    >
+      <span class="estate-brand-mark" aria-hidden="true">C</span>
+      <span>casa<span>chiara</span></span>
+    </a>
+
+    <nav class="estate-nav" aria-label="Navigazione immobiliare">
+      <a href="#estate-listings" (click)="navigateToSection($event, 'estate-listings', 'sale')"
+        >Compra</a
+      >
+      <a href="#estate-listings" (click)="navigateToSection($event, 'estate-listings', 'rent')"
+        >Affitta</a
+      >
+      <a href="#estate-approach" (click)="navigateToSection($event, 'estate-approach')"
+        >Il nostro approccio</a
+      >
+    </nav>
+
+    <a
+      class="estate-header-cta"
+      href="#estate-contact"
+      (click)="navigateToSection($event, 'estate-contact')"
+      >Parliamone <span aria-hidden="true">↗</span></a
+    >
+  </header>
+
+  <main>
+    <section class="estate-hero">
+      <div class="estate-hero-copy">
+        <p class="estate-eyebrow"><span></span> Abitare, con un’altra prospettiva</p>
+        <h1>La casa giusta<br /> ti somiglia<span>.</span></h1>
+        <p class="estate-hero-description">
+          Appartamenti scelti con cura, per trovare il tuo spazio a Roma e sentirti a casa fin dal
+          primo giorno.
+        </p>
+        <div class="estate-trust-note">
+          <span class="trust-mark" aria-hidden="true">✳</span>
+          <span>Una ricerca più semplice. Una scelta più tua.</span>
+        </div>
+      </div>
+
+      <div class="estate-hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=88"
+          alt="Soggiorno luminoso con arredi contemporanei e grandi finestre"
+          fetchpriority="high"
+        />
+        <div class="estate-photo-caption">
+          <span>Spazi da vivere</span>
+          <span>Roma, Italia</span>
+        </div>
+        <div class="estate-photo-index">01 <span>/</span> 06</div>
+      </div>
+
+      <form class="estate-search" (submit)="showListings($event)" aria-label="Cerca un appartamento">
+        <div class="estate-mode-switch" role="tablist" aria-label="Scegli il tipo di annuncio">
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeMode() === 'sale'"
+            [class.active]="activeMode() === 'sale'"
+            (click)="selectMode('sale')"
+          >
+            Compra
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeMode() === 'rent'"
+            [class.active]="activeMode() === 'rent'"
+            (click)="selectMode('rent')"
+          >
+            Affitta
+          </button>
+        </div>
+        <label class="estate-location-field">
+          <span>Zona o quartiere</span>
+          <input
+            type="search"
+            name="location"
+            placeholder="Es. Prati, Trastevere..."
+            [value]="locationQuery()"
+            (input)="updateLocation($event)"
+          />
+        </label>
+        <button class="estate-search-button" type="submit">
+          Cerca casa <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="estate-listing-section" id="estate-listings" aria-labelledby="estate-listing-title">
+      <div class="estate-section-heading">
+        <p class="estate-eyebrow"><span></span> Una selezione speciale</p>
+        <h2 id="estate-listing-title">Trova il tuo <em>posto.</em></h2>
+        <p>Case con carattere, in quartieri da vivere ogni giorno.</p>
+      </div>
+
+      <div class="estate-listing-toolbar">
+        <div class="estate-listing-tabs" aria-label="Filtra gli annunci">
+          <button
+            type="button"
+            [class.active]="activeMode() === 'sale'"
+            [attr.aria-pressed]="activeMode() === 'sale'"
+            (click)="selectMode('sale')"
+          >
+            In vendita
+          </button>
+          <button
+            type="button"
+            [class.active]="activeMode() === 'rent'"
+            [attr.aria-pressed]="activeMode() === 'rent'"
+            (click)="selectMode('rent')"
+          >
+            In affitto
+          </button>
+        </div>
+        <p class="estate-listing-count">
+          {{ visibleListings().length }} {{ visibleListings().length === 1 ? 'casa' : 'case' }}
+          {{ activeMode() === 'sale' ? 'in vendita' : 'in affitto' }}
+        </p>
+      </div>
+
+      <div class="estate-listing-grid">
+        @for (listing of visibleListings(); track listing.id) {
+          <article class="estate-listing-card">
+            <div class="estate-listing-image">
+              <img [src]="listing.image" [alt]="listing.title + ', ' + listing.neighborhood" loading="lazy" />
+              @if (listing.badge) {
+                <span class="estate-listing-badge">{{ listing.badge }}</span>
+              }
+              <span class="estate-listing-mode">
+                {{ listing.mode === 'sale' ? 'Vendita' : 'Affitto' }}
+              </span>
+            </div>
+            <div class="estate-listing-content">
+              <p class="estate-listing-location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                {{ listing.neighborhood }}
+              </p>
+              <h3>{{ listing.title }}</h3>
+              <div class="estate-listing-facts">
+                <span>
+                  {{ listing.bedrooms }} {{ listing.bedrooms === 1 ? 'camera' : 'camere' }}
+                </span>
+                <span>
+                  {{ listing.bathrooms }} {{ listing.bathrooms === 1 ? 'bagno' : 'bagni' }}
+                </span>
+                <span>{{ listing.area }} m<sup>2</sup></span>
+              </div>
+              <div class="estate-listing-bottom">
+                <p class="estate-listing-price">
+                  <strong>{{ listing.price }}</strong>
+                  @if (listing.mode === 'rent') {
+                    <span>/ mese</span>
+                  }
+                </p>
+                <a
+                  href="#estate-contact"
+                  (click)="navigateToSection($event, 'estate-contact')"
+                  [attr.aria-label]="'Richiedi informazioni per ' + listing.title"
+                >
+                  Scopri <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="estate-empty-state">
+            <span aria-hidden="true">⌕</span>
+            <h3>Nessuna casa in questa zona, per ora.</h3>
+            <p>Prova con un altro quartiere o guarda tutte le nostre proposte.</p>
+            <button type="button" (click)="resetSearch()">Mostra tutti gli annunci</button>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="estate-approach" id="estate-approach">
+      <div class="estate-approach-photo">
+        <img
+          src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85"
+          alt="Angolo accogliente di un appartamento curato"
+          loading="lazy"
+        />
+        <span>La bellezza dei dettagli, la serenità di una scelta consapevole.</span>
+      </div>
+      <div class="estate-approach-copy">
+        <p class="estate-eyebrow"><span></span> Più vicini a casa</p>
+        <h2>Non solo metri quadri.<br /><em>Un posto tuo.</em></h2>
+        <p>
+          Ogni ricerca parte da quello che conta per te. Ti accompagniamo tra quartieri, spazi e
+          possibilità, con attenzione ai dettagli e zero fretta.
+        </p>
+        <a
+          href="#estate-contact"
+          (click)="navigateToSection($event, 'estate-contact')"
+          >Raccontaci cosa cerchi <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </section>
+
+    <section class="estate-contact" id="estate-contact">
+      <div class="estate-contact-copy">
+        <p class="estate-eyebrow"><span></span> Il primo passo è una conversazione</p>
+        <h2>La tua prossima casa<br />comincia da <em>qui.</em></h2>
+        <p>Lasciaci un recapito: ti ricontatteremo per capire insieme cosa stai cercando.</p>
+      </div>
+      <form class="estate-contact-form" (submit)="submitContact($event)">
+        <label>
+          <span>Il tuo nome</span>
+          <input name="name" autocomplete="name" placeholder="Come ti chiami?" required />
+        </label>
+        <label>
+          <span>La tua email</span>
+          <input
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="nome@email.it"
+            required
+          />
+        </label>
+        @if (contactSubmitted()) {
+          <p class="estate-contact-success" aria-live="polite">
+            Grazie! Questa è una demo: nessun dato è stato inviato o salvato.
+          </p>
+        } @else {
+          <button type="submit">Parliamone <span aria-hidden="true">↗</span></button>
+          <p class="estate-contact-note">Prototipo dimostrativo. I dati non vengono inviati.</p>
+        }
+      </form>
+    </section>
+  </main>
+
+  <footer class="estate-footer">
+    <a class="estate-brand" href="#estate-top" (click)="navigateToSection($event, 'estate-top')">
+      <span class="estate-brand-mark" aria-hidden="true">C</span>
+      <span>casa<span>chiara</span></span>
+    </a>
+    <span>Un posto da chiamare casa.</span>
+    <a href="#estate-top" (click)="navigateToSection($event, 'estate-top')">Torna su ↑</a>
+  </footer>
+</div>

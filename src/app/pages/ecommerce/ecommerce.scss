@@ -92,6 +92,16 @@ app-ecommerce {
   gap: 0.65rem;
 }
 
+.bag-button svg {
+  fill: none;
+  height: 1.15rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  width: 1.15rem;
+}
+
 .bag-button span {
   align-items: center;
   background: #e8eee8;

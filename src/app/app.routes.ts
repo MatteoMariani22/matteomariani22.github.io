@@ -28,7 +28,7 @@ export const routes: Routes = [
       eyebrow: 'Landing page prototype',
       description: 'A premium agency landing page for showcasing properties, services, and lead generation.',
       index: '02',
-      workInProgress: true,
+      realEstate: true,
     },
   },
   {

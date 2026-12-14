@@ -3,11 +3,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Header } from '../../components/header/header';
 import { Footer } from '../../components/footer/footer';
 import { Ecommerce } from '../ecommerce/ecommerce';
+import { RealEstate } from '../real-estate/real-estate';
 
 @Component({
   selector: 'app-prototype',
   standalone: true,
-  imports: [Header, Footer, Ecommerce],
+  imports: [Header, Footer, Ecommerce, RealEstate],
   templateUrl: './prototype.html',
   styleUrl: './prototype.scss',
 })
@@ -24,6 +25,7 @@ export class Prototype {
   readonly image = String(this.route.snapshot.data['image'] ?? '');
   readonly altImage = String(this.route.snapshot.data['altImage'] ?? '');
   readonly isEcommerce = Boolean(this.route.snapshot.data['ecommerce']);
+  readonly isRealEstate = Boolean(this.route.snapshot.data['realEstate']);
   readonly workInProgress = Boolean(this.route.snapshot.data['workInProgress']);
 
   backToPortfolio(event: Event): void {

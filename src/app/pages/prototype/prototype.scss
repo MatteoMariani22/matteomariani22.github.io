@@ -66,19 +66,6 @@ h1 {
   margin: 1.5rem 0 3.5rem;
 }
 
-.prototype-preview {
-  background: rgba(17, 26, 44, 0.52);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 0.55rem;
-  min-height: 32rem;
-  padding: clamp(1rem, 4vw, 3rem);
-}
-
-.prototype-preview.image-only {
-  min-height: 0;
-  padding: clamp(0.5rem, 2vw, 1.5rem);
-}
-
 .preview-window {
   background: #0b1120;
   border: 1px solid rgba(148, 163, 184, 0.18);
@@ -87,7 +74,7 @@ h1 {
   overflow: hidden;
 }
 
-.image-only .preview-window {
+.preview-window.image-only {
   height: auto;
 }
 
@@ -125,7 +112,7 @@ h1 {
   width: 100%;
 }
 
-.image-only .preview-body {
+.preview-window.image-only .preview-body {
   height: auto;
 }
 
@@ -188,7 +175,7 @@ h1 {
   width: 100%;
 }
 
-.image-only .preview-body .project-image {
+.preview-window.image-only .preview-body .project-image {
   height: auto;
   object-fit: contain;
 }
@@ -200,14 +187,6 @@ h1 {
 
   .back-link {
     margin: 1rem 0 3rem;
-  }
-
-  .prototype-preview {
-    min-height: 24rem;
-  }
-
-  .prototype-preview.image-only {
-    min-height: 0;
   }
 
   .preview-window {

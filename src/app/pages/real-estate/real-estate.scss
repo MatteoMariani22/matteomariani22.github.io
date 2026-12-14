@@ -1,0 +1,906 @@
+app-real-estate {
+  --estate-ink: #263b32;
+  --estate-muted: #78827b;
+  --estate-paper: #f7f6f1;
+  --estate-soft: #eeeee7;
+  --estate-accent: #a27858;
+  --estate-line: #e4e5de;
+
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+
+  .estate {
+    background: var(--estate-paper);
+    color: var(--estate-ink);
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+
+  .estate-header {
+    align-items: center;
+    background: #f7f6f1ed;
+    border-bottom: 1px solid #263b3210;
+    display: flex;
+    height: 5rem;
+    justify-content: space-between;
+    padding: 0 clamp(1.25rem, 5vw, 5rem);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .estate-brand {
+    align-items: center;
+    color: var(--estate-ink);
+    display: inline-flex;
+    font-size: 1.1rem;
+    font-weight: 500;
+    gap: 0.6rem;
+    letter-spacing: -0.06em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .estate-brand > span:last-child > span {
+    font-weight: 700;
+  }
+
+  .estate-brand-mark {
+    align-items: center;
+    border: 1px solid var(--estate-ink);
+    border-radius: 50%;
+    display: inline-flex;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    height: 2rem;
+    justify-content: center;
+    letter-spacing: 0;
+    width: 2rem;
+  }
+
+  .estate-nav {
+    align-items: center;
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.75rem);
+    margin: 0 1rem;
+  }
+
+  .estate-nav a,
+  .estate-header-cta,
+  .estate-footer > a:last-child {
+    color: var(--estate-ink);
+    font-size: 0.76rem;
+    text-decoration: none;
+  }
+
+  .estate-nav a {
+    transition: color 180ms ease;
+  }
+
+  .estate-header-cta {
+    align-items: center;
+    border: 1px solid #263b3245;
+    display: inline-flex;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    white-space: nowrap;
+  }
+
+  .estate-header-cta span,
+  .estate-listing-bottom a span,
+  .estate-approach-copy > a span {
+    color: var(--estate-accent);
+    font-size: 1rem;
+  }
+
+  .estate-hero {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    margin: 0 auto;
+    max-width: 90rem;
+    padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 6vw, 6rem) 4rem;
+  }
+
+  .estate-hero-copy {
+    align-self: center;
+    padding: 1rem 0 2rem;
+  }
+
+  .estate-eyebrow {
+    align-items: center;
+    color: var(--estate-accent);
+    display: flex;
+    font-size: 0.65rem;
+    font-weight: 700;
+    gap: 0.6rem;
+    letter-spacing: 0.14em;
+    margin: 0 0 1.25rem;
+    text-transform: uppercase;
+  }
+
+  .estate-eyebrow > span {
+    background: var(--estate-accent);
+    display: inline-block;
+    height: 1px;
+    width: 1.5rem;
+  }
+
+  .estate-hero h1 {
+    color: var(--estate-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3.2rem, 6vw, 6rem);
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+    margin: 0;
+  }
+
+  .estate-hero h1 > span {
+    color: var(--estate-accent);
+  }
+
+  .estate-hero h1 em,
+  .estate-section-heading h2 em,
+  .estate-approach-copy h2 em,
+  .estate-contact h2 em {
+    color: var(--estate-accent);
+    font-weight: 400;
+  }
+
+  .estate-hero-description {
+    color: var(--estate-muted);
+    font-size: 0.92rem;
+    line-height: 1.8;
+    margin: 1.6rem 0 1.5rem;
+    max-width: 29rem;
+  }
+
+  .estate-trust-note {
+    align-items: center;
+    color: var(--estate-ink);
+    display: flex;
+    font-size: 0.7rem;
+    gap: 0.7rem;
+  }
+
+  .trust-mark {
+    align-items: center;
+    border: 1px solid #a2785870;
+    border-radius: 50%;
+    color: var(--estate-accent);
+    display: inline-flex;
+    height: 2rem;
+    justify-content: center;
+    width: 2rem;
+  }
+
+  .estate-hero-visual {
+    min-height: 24rem;
+    position: relative;
+  }
+
+  .estate-hero-visual > img,
+  .estate-approach-photo img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .estate-hero-visual > img {
+    min-height: 24rem;
+    object-position: center;
+  }
+
+  .estate-photo-caption {
+    background: #f7f6f1;
+    bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    left: -1.5rem;
+    padding: 0.8rem 1rem;
+    position: absolute;
+  }
+
+  .estate-photo-caption span:first-child {
+    color: var(--estate-ink);
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+  }
+
+  .estate-photo-caption span:last-child {
+    color: var(--estate-muted);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .estate-photo-index {
+    bottom: 1rem;
+    color: #fff;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    position: absolute;
+    right: 1rem;
+    text-shadow: 0 1px 5px #0008;
+  }
+
+  .estate-photo-index span {
+    color: #ffffff9e;
+    margin: 0 0.2rem;
+  }
+
+  .estate-search {
+    align-items: end;
+    background: #fff;
+    border: 1px solid var(--estate-line);
+    box-shadow: 0 1rem 2.5rem #263b320c;
+    display: grid;
+    gap: 1.25rem;
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    margin-top: -0.5rem;
+    padding: 1rem;
+  }
+
+  .estate-mode-switch {
+    align-self: stretch;
+    background: var(--estate-paper);
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+  }
+
+  .estate-mode-switch button {
+    background: transparent;
+    border: 0;
+    color: var(--estate-muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.73rem;
+    padding: 0 1rem;
+  }
+
+  .estate-mode-switch button.active {
+    background: var(--estate-ink);
+    color: #fff;
+  }
+
+  .estate-location-field {
+    border-left: 1px solid var(--estate-line);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.2rem 0 0.2rem 1.25rem;
+  }
+
+  .estate-location-field > span,
+  .estate-contact-form label > span {
+    color: var(--estate-muted);
+    font-size: 0.63rem;
+    letter-spacing: 0.04em;
+  }
+
+  .estate-location-field input {
+    background: transparent;
+    border: 0;
+    color: var(--estate-ink);
+    font: inherit;
+    font-size: 0.82rem;
+    min-width: 0;
+    outline-color: var(--estate-accent);
+    padding: 0;
+  }
+
+  .estate-location-field input::placeholder {
+    color: #9da49e;
+  }
+
+  .estate-search-button,
+  .estate-contact-form button {
+    align-items: center;
+    background: var(--estate-ink);
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.72rem;
+    gap: 1.2rem;
+    justify-content: center;
+    min-height: 3.2rem;
+    padding: 0 1.15rem;
+  }
+
+  .estate-search-button span,
+  .estate-contact-form button span {
+    color: #d3b49b;
+    font-size: 1rem;
+  }
+
+  .estate-listing-section {
+    background: #fff;
+    padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 6vw, 6rem);
+  }
+
+  .estate-section-heading {
+    margin: 0 auto;
+    max-width: 90rem;
+    text-align: center;
+  }
+
+  .estate-section-heading .estate-eyebrow {
+    justify-content: center;
+  }
+
+  .estate-section-heading h2,
+  .estate-approach-copy h2,
+  .estate-contact h2 {
+    color: var(--estate-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  .estate-section-heading > p:last-child {
+    color: var(--estate-muted);
+    font-size: 0.82rem;
+    margin: 1rem 0 0;
+  }
+
+  .estate-listing-toolbar {
+    align-items: center;
+    border-bottom: 1px solid var(--estate-line);
+    display: flex;
+    justify-content: space-between;
+    margin: 3rem auto 1.5rem;
+    max-width: 90rem;
+  }
+
+  .estate-listing-tabs {
+    display: flex;
+    gap: 1.4rem;
+  }
+
+  .estate-listing-tabs button {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--estate-muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.74rem;
+    padding: 0.75rem 0;
+  }
+
+  .estate-listing-tabs button.active {
+    border-bottom-color: var(--estate-ink);
+    color: var(--estate-ink);
+  }
+
+  .estate-listing-count {
+    color: var(--estate-muted);
+    font-size: 0.68rem;
+    margin: 0;
+  }
+
+  .estate-listing-grid {
+    display: grid;
+    gap: 2.25rem 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 auto;
+    max-width: 90rem;
+  }
+
+  .estate-listing-card {
+    min-width: 0;
+  }
+
+  .estate-listing-image {
+    background: var(--estate-soft);
+    height: clamp(13rem, 24vw, 20rem);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .estate-listing-image img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 450ms ease;
+    width: 100%;
+  }
+
+  .estate-listing-badge,
+  .estate-listing-mode {
+    font-size: 0.58rem;
+    letter-spacing: 0.07em;
+    padding: 0.5rem 0.65rem;
+    position: absolute;
+    text-transform: uppercase;
+    top: 0.75rem;
+  }
+
+  .estate-listing-badge {
+    background: #fff;
+    color: var(--estate-ink);
+    left: 0.75rem;
+  }
+
+  .estate-listing-mode {
+    background: var(--estate-ink);
+    color: #fff;
+    right: 0.75rem;
+  }
+
+  .estate-listing-content {
+    padding: 1rem 0.15rem 0;
+  }
+
+  .estate-listing-location {
+    align-items: center;
+    color: var(--estate-muted);
+    display: flex;
+    font-size: 0.66rem;
+    gap: 0.4rem;
+    margin: 0 0 0.65rem;
+  }
+
+  .estate-listing-location svg {
+    fill: none;
+    height: 0.85rem;
+    stroke: var(--estate-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+    width: 0.85rem;
+  }
+
+  .estate-listing-card h3 {
+    color: var(--estate-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .estate-listing-facts {
+    border-bottom: 1px solid var(--estate-line);
+    color: var(--estate-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.64rem;
+    gap: 0.75rem;
+    padding: 0.9rem 0;
+  }
+
+  .estate-listing-facts span + span::before {
+    color: #c4c9c1;
+    content: "·";
+    margin-right: 0.75rem;
+  }
+
+  .estate-listing-facts sup {
+    font-size: 0.5rem;
+  }
+
+  .estate-listing-bottom {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.85rem;
+  }
+
+  .estate-listing-price {
+    align-items: baseline;
+    color: var(--estate-muted);
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+  }
+
+  .estate-listing-price strong {
+    color: var(--estate-ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .estate-listing-price > span {
+    font-size: 0.62rem;
+  }
+
+  .estate-listing-bottom a {
+    color: var(--estate-ink);
+    font-size: 0.68rem;
+    text-decoration: none;
+  }
+
+  .estate-empty-state {
+    color: var(--estate-muted);
+    grid-column: 1 / -1;
+    padding: 3rem 1rem;
+    text-align: center;
+  }
+
+  .estate-empty-state > span {
+    color: var(--estate-accent);
+    font-size: 2rem;
+  }
+
+  .estate-empty-state h3 {
+    color: var(--estate-ink);
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin: 0.75rem 0;
+  }
+
+  .estate-empty-state p {
+    font-size: 0.78rem;
+  }
+
+  .estate-empty-state button {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--estate-accent);
+    color: var(--estate-ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.75rem;
+    padding: 0.4rem 0;
+  }
+
+  .estate-approach {
+    align-items: center;
+    display: grid;
+    gap: clamp(2rem, 7vw, 7rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    margin: 0 auto;
+    max-width: 90rem;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 8vw, 8rem);
+  }
+
+  .estate-approach-photo {
+    height: clamp(18rem, 35vw, 30rem);
+    position: relative;
+  }
+
+  .estate-approach-photo > span {
+    background: var(--estate-paper);
+    bottom: 1rem;
+    color: var(--estate-ink);
+    font-family: Georgia, serif;
+    font-size: 0.8rem;
+    left: -1rem;
+    max-width: 15rem;
+    padding: 0.75rem;
+    position: absolute;
+  }
+
+  .estate-approach-copy > p:not(.estate-eyebrow) {
+    color: var(--estate-muted);
+    font-size: 0.82rem;
+    line-height: 1.8;
+    margin: 1.2rem 0 1.5rem;
+  }
+
+  .estate-approach-copy > a {
+    align-items: center;
+    border-bottom: 1px solid var(--estate-ink);
+    color: var(--estate-ink);
+    display: inline-flex;
+    font-size: 0.72rem;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    text-decoration: none;
+  }
+
+  .estate-contact {
+    background: #e9ece5;
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr 0.8fr;
+    padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 8vw, 8rem);
+  }
+
+  .estate-contact-copy,
+  .estate-contact-form {
+    margin: 0 auto;
+    max-width: 36rem;
+    width: 100%;
+  }
+
+  .estate-contact-copy > p:last-child {
+    color: var(--estate-muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    margin: 1.2rem 0 0;
+    max-width: 28rem;
+  }
+
+  .estate-contact-form {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .estate-contact-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .estate-contact-form input {
+    background: #ffffffb8;
+    border: 1px solid #263b321a;
+    color: var(--estate-ink);
+    font: inherit;
+    font-size: 0.78rem;
+    min-height: 2.8rem;
+    outline-color: var(--estate-accent);
+    padding: 0.7rem 0.8rem;
+  }
+
+  .estate-contact-form button {
+    justify-content: space-between;
+    margin-top: 0.2rem;
+  }
+
+  .estate-contact-note,
+  .estate-contact-success {
+    color: var(--estate-muted);
+    font-size: 0.62rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .estate-contact-success {
+    background: #fff;
+    padding: 0.9rem;
+  }
+
+  .estate-footer {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 1.25rem clamp(1.25rem, 6vw, 6rem);
+  }
+
+  .estate-footer .estate-brand {
+    font-size: 0.95rem;
+  }
+
+  .estate-footer .estate-brand-mark {
+    height: 1.7rem;
+    width: 1.7rem;
+  }
+
+  .estate-footer > span {
+    color: var(--estate-muted);
+    font-size: 0.64rem;
+  }
+
+  .estate-header-cta:focus-visible,
+  .estate-search-button:focus-visible,
+  .estate-contact-form button:focus-visible,
+  .estate-listing-bottom a:focus-visible,
+  .estate-approach-copy > a:focus-visible {
+    outline: 2px solid var(--estate-accent);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .estate-nav a:hover,
+    .estate-footer > a:last-child:hover,
+    .estate-listing-bottom a:hover,
+    .estate-approach-copy > a:hover {
+      color: var(--estate-accent);
+    }
+
+    .estate-listing-card:hover .estate-listing-image img {
+      transform: scale(1.035);
+    }
+
+    .estate-header-cta:hover,
+    .estate-search-button:hover,
+    .estate-contact-form button:hover {
+      background: #38564a;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .estate-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      height: auto;
+      padding: 0.8rem 1rem;
+      row-gap: 0.8rem;
+    }
+
+    .estate-nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: space-between;
+      margin: 0;
+      overflow-x: auto;
+      padding: 0.2rem 0 0.25rem;
+      scrollbar-width: none;
+    }
+
+    .estate-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .estate-nav a {
+      flex: 0 0 auto;
+      font-size: 0.68rem;
+    }
+
+    .estate-header-cta {
+      font-size: 0.68rem;
+      grid-column: 2;
+      grid-row: 1;
+      padding: 0.55rem 0.7rem;
+    }
+
+    .estate-hero {
+      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 2.5rem 1rem 2.5rem;
+    }
+
+    .estate-hero-copy {
+      padding: 0;
+    }
+
+    .estate-hero h1 {
+      font-size: clamp(2.75rem, 11vw, 4.5rem);
+    }
+
+    .estate-hero-description {
+      font-size: 0.82rem;
+      margin: 1.1rem 0;
+    }
+
+    .estate-hero-visual,
+    .estate-hero-visual > img {
+      min-height: 15rem;
+    }
+
+    .estate-photo-caption {
+      bottom: 0.75rem;
+      left: 0.75rem;
+    }
+
+    .estate-photo-index {
+      bottom: 1rem;
+      right: 0.9rem;
+    }
+
+    .estate-search {
+      gap: 0.8rem;
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 0;
+      padding: 0.8rem;
+    }
+
+    .estate-mode-switch {
+      min-height: 2.75rem;
+    }
+
+    .estate-mode-switch button {
+      flex: 1;
+    }
+
+    .estate-location-field {
+      border-left: 0;
+      border-top: 1px solid var(--estate-line);
+      padding: 0.75rem 0 0.35rem;
+    }
+
+    .estate-search-button {
+      width: 100%;
+    }
+
+    .estate-listing-section {
+      padding: 3.5rem 1rem;
+    }
+
+    .estate-section-heading h2,
+    .estate-approach-copy h2,
+    .estate-contact h2 {
+      font-size: clamp(2.35rem, 9vw, 3.5rem);
+    }
+
+    .estate-listing-toolbar {
+      margin-top: 2rem;
+    }
+
+    .estate-listing-grid {
+      gap: 1.75rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .estate-listing-image {
+      height: clamp(10rem, 38vw, 15rem);
+    }
+
+    .estate-listing-content {
+      padding-top: 0.8rem;
+    }
+
+    .estate-listing-card h3 {
+      font-size: 1rem;
+    }
+
+    .estate-listing-facts {
+      gap: 0.5rem;
+      font-size: 0.58rem;
+    }
+
+    .estate-listing-facts span + span::before {
+      margin-right: 0.5rem;
+    }
+
+    .estate-listing-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .estate-approach {
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 3.5rem 1rem;
+    }
+
+    .estate-approach-photo {
+      height: 17rem;
+    }
+
+    .estate-approach-photo > span {
+      left: 0.75rem;
+    }
+
+    .estate-contact {
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 3rem 1rem;
+    }
+
+    .estate-footer {
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+
+    .estate-footer > span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .estate-listing-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .estate-listing-image {
+      height: 14rem;
+    }
+
+    .estate-listing-bottom {
+      align-items: center;
+      flex-direction: row;
+    }
+  }
+}
