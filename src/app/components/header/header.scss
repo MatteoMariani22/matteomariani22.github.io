@@ -216,9 +216,8 @@
   }
 
   .nav-links {
-    align-items: stretch;
+    align-items: flex-start;
     flex-direction: column;
-    text-align: center;
     width: 100%;
   }
 
@@ -228,8 +227,8 @@
 
   .nav-link::after {
     bottom: 0;
-    left: 35%;
-    width: 30%;
+    left: 0;
+    width: 100%;
   }
 
   .nav-divider {
