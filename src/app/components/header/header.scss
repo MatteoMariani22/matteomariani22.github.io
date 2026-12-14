@@ -100,15 +100,23 @@
   width: 100%;
 }
 
-.nav-link:hover,
-.nav-link.active,
-.social-link:hover {
+.nav-link.active {
   color: #f8fafc;
 }
 
-.nav-link:hover::after,
 .nav-link.active::after {
   transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .nav-link:hover,
+  .social-link:hover {
+    color: #f8fafc;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 .nav-divider {
@@ -121,8 +129,10 @@
   gap: 1rem;
 }
 
-.social-link:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .social-link:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .social-link svg {

@@ -72,8 +72,10 @@
   width: 1px;
 }
 
-.back-to-top:hover {
-  color: var(--neon-cyan);
+@media (hover: hover) {
+  .back-to-top:hover {
+    color: var(--neon-cyan);
+  }
 }
 
 @media (max-width: 560px) {

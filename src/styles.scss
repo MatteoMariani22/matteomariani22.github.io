@@ -13,6 +13,8 @@
 }
 
 html {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   scroll-behavior: smooth;
 }
 
@@ -21,6 +23,7 @@ body {
   color: var(--text-main);
   font-family: 'Inter', system-ui, sans-serif;
   margin: 0;
+  overflow-x: clip;
   padding: 0;
 }
 

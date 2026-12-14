@@ -63,8 +63,10 @@ h2 span {
   transition: color 180ms ease;
 }
 
-.contact-item:hover {
-  color: var(--neon-cyan);
+@media (hover: hover) {
+  .contact-item:hover {
+    color: var(--neon-cyan);
+  }
 }
 
 .contact-item em {
@@ -122,9 +124,11 @@ h2 span {
     transform 180ms ease;
 }
 
-.contact-social-link:hover {
-  color: var(--neon-cyan);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .contact-social-link:hover {
+    color: var(--neon-cyan);
+    transform: translateY(-2px);
+  }
 }
 
 .contact-social-link svg {
@@ -160,9 +164,11 @@ h2 span {
     transform 180ms ease;
 }
 
-.contact-cta:hover {
-  background: #67e8f9;
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .contact-cta:hover {
+    background: #67e8f9;
+    transform: translateY(-2px);
+  }
 }
 
 .contact-cta svg {

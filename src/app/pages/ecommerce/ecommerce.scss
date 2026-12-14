@@ -74,9 +74,11 @@ app-ecommerce {
   text-decoration: none;
 }
 
-.shop-nav a:hover,
-.shop-footer > a:last-child:hover {
-  color: var(--shop-accent);
+@media (hover: hover) {
+  .shop-nav a:hover,
+  .shop-footer > a:last-child:hover {
+    color: var(--shop-accent);
+  }
 }
 
 .bag-button {
@@ -167,8 +169,10 @@ app-ecommerce {
   transition: background 160ms ease, transform 160ms ease;
 }
 
-.button:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .button-dark {
@@ -177,8 +181,10 @@ app-ecommerce {
   gap: 1.4rem;
 }
 
-.button-dark:hover {
-  background: #38564a;
+@media (hover: hover) {
+  .button-dark:hover {
+    background: #38564a;
+  }
 }
 
 .hero-note {
@@ -422,8 +428,10 @@ app-ecommerce {
   z-index: 1;
 }
 
-.product-card:hover .product-object {
-  transform: rotate(0) translateY(-0.4rem);
+@media (hover: hover) {
+  .product-card:hover .product-object {
+    transform: rotate(0) translateY(-0.4rem);
+  }
 }
 
 .object-1 {
@@ -491,10 +499,16 @@ app-ecommerce {
   z-index: 2;
 }
 
-.product-card:hover .quick-add,
 .quick-add:focus-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .product-card:hover .quick-add {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .quick-add span {

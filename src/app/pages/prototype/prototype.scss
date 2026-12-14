@@ -18,8 +18,10 @@
   transition: color 180ms ease;
 }
 
-.back-link:hover {
-  color: var(--neon-cyan);
+@media (hover: hover) {
+  .back-link:hover {
+    color: var(--neon-cyan);
+  }
 }
 
 .prototype-heading {

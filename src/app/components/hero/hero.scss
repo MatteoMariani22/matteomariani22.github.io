@@ -109,14 +109,7 @@
   gap: 0.75rem;
   padding: 0.95rem 1.35rem 0.95rem 1.5rem;
   text-decoration: none;
-  transition:
-    background 180ms ease,
-    transform 180ms ease;
-}
-
-.hero-cta:hover {
-  background: #67e8f9;
-  transform: translateY(-3px);
+  transition: background 180ms, transform 180ms;
 }
 
 .hero-cta-secondary {
@@ -125,11 +118,6 @@
   color: #dffbff;
   cursor: pointer;
   font-family: inherit;
-}
-
-.hero-cta-secondary:hover {
-  background: rgba(34, 211, 238, 0.12);
-  color: #fff;
 }
 
 .cv-download {
@@ -157,7 +145,6 @@
   text-decoration: none;
 }
 
-.cv-download-options a:hover,
 .cv-download-options a:focus-visible {
   background: rgba(34, 211, 238, 0.12);
 }
@@ -221,18 +208,6 @@
   }
 }
 
-@keyframes pulse-accent {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.35);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-content,
   .hero-visual,
@@ -275,5 +250,21 @@
 
   .profile-photo-frame {
     max-width: 23rem;
+  }
+}
+
+@media (hover: hover) {
+  .hero-cta:hover {
+    background: #67e8f9;
+    transform: translateY(-3px);
+  }
+
+  .hero-cta-secondary:hover {
+    color: #fff;
+  }
+
+  .hero-cta-secondary:hover,
+  .cv-download-options a:hover {
+    background: rgba(34, 211, 238, 0.12);
   }
 }
