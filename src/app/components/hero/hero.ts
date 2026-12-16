@@ -1,8 +1,10 @@
 import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
+import { TranslatePipe } from '../../i18n/language';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
+  imports: [TranslatePipe],
   styleUrl: './hero.scss',
   templateUrl: './hero.html',
 })

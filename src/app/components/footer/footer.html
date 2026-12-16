@@ -1,15 +1,20 @@
 <footer class="site-footer">
-    <p translate="no">© 2026 Matteo Mariani <span aria-hidden="true">·</span> Mobile &amp; FE Engineer</p>
+  <p>
+    © 2026 Matteo Mariani <span aria-hidden="true">·</span>
+    {{ 'Ingegnere Mobile e Frontend' | translate }}
+  </p>
 </footer>
 
 <a
-    class="back-to-top"
-    [class.is-visible]="showBackToTop()"
-    href="#top"
-    aria-label="Back to top"
-    title="Back to top"
-    (click)="scrollToTop($event)"
+  class="back-to-top"
+  [class.is-visible]="showBackToTop()"
+  href="#top"
+  [attr.aria-label]="'Back to top' | translate"
+  [attr.title]="'Back to top' | translate"
+  (click)="scrollToTop($event)"
 >
-    <span translate="no">TO TOP</span>
-    <i class="progress-track" aria-hidden="true"><b [style.transform]="'scaleY(' + scrollProgress() / 100 + ')'"></b></i>
+  <span>{{ 'TO TOP' | translate }}</span>
+  <i class="progress-track" aria-hidden="true"
+    ><b [style.transform]="'scaleY(' + scrollProgress() / 100 + ')'"></b
+  ></i>
 </a>

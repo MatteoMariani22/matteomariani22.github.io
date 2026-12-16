@@ -1,4 +1,5 @@
 import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { LanguageService, TranslatePipe } from '../../i18n/language';
 
 type MarketMode = 'sale' | 'rent';
 
@@ -7,7 +8,7 @@ interface Listing {
   mode: MarketMode;
   title: string;
   neighborhood: string;
-  price: string;
+  price: number;
   bedrooms: number;
   bathrooms: number;
   area: number;
@@ -21,7 +22,7 @@ const LISTINGS: Listing[] = [
     mode: 'sale',
     title: 'Attico con terrazza privata',
     neighborhood: 'Trastevere, Roma',
-    price: '€ 685.000',
+    price: 685000,
     bedrooms: 3,
     bathrooms: 2,
     area: 148,
@@ -34,7 +35,7 @@ const LISTINGS: Listing[] = [
     mode: 'sale',
     title: 'Luce e quiete nel cuore di Prati',
     neighborhood: 'Prati, Roma',
-    price: '€ 520.000',
+    price: 520000,
     bedrooms: 3,
     bathrooms: 2,
     area: 126,
@@ -47,7 +48,7 @@ const LISTINGS: Listing[] = [
     mode: 'sale',
     title: 'Un loft dal fascino industriale',
     neighborhood: 'Testaccio, Roma',
-    price: '€ 395.000',
+    price: 395000,
     bedrooms: 2,
     bathrooms: 1,
     area: 92,
@@ -59,7 +60,7 @@ const LISTINGS: Listing[] = [
     mode: 'rent',
     title: 'Un rifugio luminoso a Monti',
     neighborhood: 'Monti, Roma',
-    price: '€ 1.850',
+    price: 1850,
     bedrooms: 2,
     bathrooms: 2,
     area: 98,
@@ -72,7 +73,7 @@ const LISTINGS: Listing[] = [
     mode: 'rent',
     title: 'Elegante bilocale con giardino',
     neighborhood: 'San Giovanni, Roma',
-    price: '€ 1.350',
+    price: 1350,
     bedrooms: 1,
     bathrooms: 1,
     area: 72,
@@ -84,7 +85,7 @@ const LISTINGS: Listing[] = [
     mode: 'rent',
     title: 'Spazi ampi, atmosfera rilassata',
     neighborhood: 'EUR, Roma',
-    price: '€ 2.100',
+    price: 2100,
     bedrooms: 3,
     bathrooms: 2,
     area: 132,
@@ -96,10 +97,12 @@ const LISTINGS: Listing[] = [
 @Component({
   selector: 'app-real-estate',
   standalone: true,
+  imports: [TranslatePipe],
   templateUrl: './real-estate.html',
 })
 export class RealEstate {
   private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly language = inject(LanguageService);
 
   readonly listings = LISTINGS;
   readonly activeMode = signal<MarketMode>('sale');
@@ -118,7 +121,14 @@ export class RealEstate {
         return false;
       }
 
-      const location = `${listing.title} ${listing.neighborhood}`.toLowerCase().replace(/[,\s]+/g, ' ');
+      const location = (['it', 'en'] as const)
+        .map(
+          (language) =>
+            `${this.language.translate(listing.title, language)} ${this.language.translate(listing.neighborhood, language)}`,
+        )
+        .join(' ')
+        .toLowerCase()
+        .replace(/[,\s]+/g, ' ');
       return location.includes(query);
     });
   });
@@ -156,6 +166,15 @@ export class RealEstate {
 
   resetSearch(): void {
     this.locationQuery.set('');
+  }
+
+  formatPrice(price: number): string {
+    const locale = this.language.locale() === 'it' ? 'it-IT' : 'en-GB';
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: 'EUR',
+      maximumFractionDigits: 0,
+    }).format(price);
   }
 
   private scrollToSection(sectionId: string): void {

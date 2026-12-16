@@ -7,42 +7,48 @@
           <span translate="no">MATTEO mariani</span>
         </span>
       </h1>
-      <p translate="no" class="hero-role">Senior Mobile Engineer</p>
+      <p class="hero-role">{{ 'Senior Mobile Engineer' | translate }}</p>
     </div>
     <p class="hero-intro">
-      I build thoughtful mobile experiences with clean code, strong interfaces and a sharp eye for
-      detail.
+      {{
+        'Realizzo esperienze mobile curate, con codice pulito, interfacce solide e grande attenzione ai dettagli.'
+          | translate
+      }}
     </p>
     <div class="hero-actions">
       <a class="hero-cta" href="#contact"
-        >Let's work together <span aria-hidden="true">&#8594;</span></a
+        >{{ 'Lavoriamo insieme' | translate }} <span aria-hidden="true">&#8594;</span></a
       >
       <div class="cv-download">
         <button
           class="hero-cta hero-cta-secondary"
           type="button"
-          aria-label="Download CV"
+          [attr.aria-label]="'Scarica il CV' | translate"
           aria-controls="cv-download-options"
           [attr.aria-expanded]="isCvMenuOpen()"
           (click)="toggleCvMenu()"
         >
-          Download CV <span aria-hidden="true">&#8595;</span>
+          {{ 'Scarica il CV' | translate }} <span aria-hidden="true">&#8595;</span>
         </button>
         @if (isCvMenuOpen()) {
-          <div class="cv-download-options" id="cv-download-options" aria-label="Choose CV language">
-            <a href="/assets/cv/MatteoMariani_CV_it.pdf" download (click)="closeCvMenu()"
-              >Italiano</a
-            >
-            <a href="/assets/cv/MatteoMariani_CV_en.pdf" download (click)="closeCvMenu()"
-              >English</a
-            >
+          <div
+            class="cv-download-options"
+            id="cv-download-options"
+            [attr.aria-label]="'Scegli la lingua del CV' | translate"
+          >
+            <a href="/assets/cv/MatteoMariani_CV_it.pdf" download (click)="closeCvMenu()">{{
+              'Italiano' | translate
+            }}</a>
+            <a href="/assets/cv/MatteoMariani_CV_en.pdf" download (click)="closeCvMenu()">{{
+              'English' | translate
+            }}</a>
           </div>
         }
       </div>
     </div>
   </div>
 
-  <div class="hero-visual" aria-label="Profile photo">
+  <div class="hero-visual" [attr.aria-label]="'Profile photo' | translate">
     <div class="profile-photo-frame">
       <img class="profile-photo" src="/assets/profile.png" alt="Matteo Mariani" />
     </div>

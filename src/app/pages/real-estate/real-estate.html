@@ -4,21 +4,21 @@
       class="estate-brand"
       href="#estate-top"
       (click)="navigateToSection($event, 'estate-top')"
-      aria-label="Casa Chiara, pagina iniziale"
+      [attr.aria-label]="'Casa Chiara, pagina iniziale' | translate"
     >
       <span class="estate-brand-mark" aria-hidden="true">C</span>
       <span>casa<span>chiara</span></span>
     </a>
 
-    <nav class="estate-nav" aria-label="Navigazione immobiliare">
+    <nav class="estate-nav" [attr.aria-label]="'Navigazione immobiliare' | translate">
       <a href="#estate-listings" (click)="navigateToSection($event, 'estate-listings', 'sale')"
-        >Compra</a
+        >{{ 'Compra' | translate }}</a
       >
       <a href="#estate-listings" (click)="navigateToSection($event, 'estate-listings', 'rent')"
-        >Affitta</a
+        >{{ 'Affitta' | translate }}</a
       >
       <a href="#estate-approach" (click)="navigateToSection($event, 'estate-approach')"
-        >Il nostro approccio</a
+        >{{ 'Il nostro approccio' | translate }}</a
       >
     </nav>
 
@@ -26,40 +26,39 @@
       class="estate-header-cta"
       href="#estate-contact"
       (click)="navigateToSection($event, 'estate-contact')"
-      >Parliamone <span aria-hidden="true">↗</span></a
+      >{{ 'Parliamone' | translate }} <span aria-hidden="true">↗</span></a
     >
   </header>
 
   <main>
     <section class="estate-hero">
       <div class="estate-hero-copy">
-        <p class="estate-eyebrow"><span></span> Abitare, con un’altra prospettiva</p>
-        <h1>La casa giusta<br /> ti somiglia<span>.</span></h1>
+        <p class="estate-eyebrow"><span></span> {{ 'Abitare, con un’altra prospettiva' | translate }}</p>
+        <h1>{{ 'La casa giusta' | translate }}<br /> {{ 'ti somiglia' | translate }}<span>.</span></h1>
         <p class="estate-hero-description">
-          Appartamenti scelti con cura, per trovare il tuo spazio a Roma e sentirti a casa fin dal
-          primo giorno.
+          {{ 'Appartamenti scelti con cura, per trovare il tuo spazio a Roma e sentirti a casa fin dal primo giorno.' | translate }}
         </p>
         <div class="estate-trust-note">
           <span class="trust-mark" aria-hidden="true">✳</span>
-          <span>Una ricerca più semplice. Una scelta più tua.</span>
+          <span>{{ 'Una ricerca più semplice. Una scelta più tua.' | translate }}</span>
         </div>
       </div>
 
       <div class="estate-hero-visual">
         <img
           src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=88"
-          alt="Soggiorno luminoso con arredi contemporanei e grandi finestre"
+          [attr.alt]="'Soggiorno luminoso con arredi contemporanei e grandi finestre' | translate"
           fetchpriority="high"
         />
         <div class="estate-photo-caption">
-          <span>Spazi da vivere</span>
-          <span>Roma, Italia</span>
+          <span>{{ 'Spazi da vivere' | translate }}</span>
+          <span>{{ 'Roma, Italia' | translate }}</span>
         </div>
         <div class="estate-photo-index">01 <span>/</span> 06</div>
       </div>
 
-      <form class="estate-search" (submit)="showListings($event)" aria-label="Cerca un appartamento">
-        <div class="estate-mode-switch" role="tablist" aria-label="Scegli il tipo di annuncio">
+      <form class="estate-search" (submit)="showListings($event)" [attr.aria-label]="'Cerca un appartamento' | translate">
+        <div class="estate-mode-switch" role="tablist" [attr.aria-label]="'Scegli il tipo di annuncio' | translate">
           <button
             type="button"
             role="tab"
@@ -67,7 +66,7 @@
             [class.active]="activeMode() === 'sale'"
             (click)="selectMode('sale')"
           >
-            Compra
+            {{ 'Compra' | translate }}
           </button>
           <button
             type="button"
@@ -76,41 +75,41 @@
             [class.active]="activeMode() === 'rent'"
             (click)="selectMode('rent')"
           >
-            Affitta
+            {{ 'Affitta' | translate }}
           </button>
         </div>
         <label class="estate-location-field">
-          <span>Zona o quartiere</span>
+          <span>{{ 'Zona o quartiere' | translate }}</span>
           <input
             type="search"
             name="location"
-            placeholder="Es. Prati, Trastevere..."
+            [placeholder]="'Es. Prati, Trastevere...' | translate"
             [value]="locationQuery()"
             (input)="updateLocation($event)"
           />
         </label>
         <button class="estate-search-button" type="submit">
-          Cerca casa <span aria-hidden="true">↗</span>
+          {{ 'Cerca casa' | translate }} <span aria-hidden="true">↗</span>
         </button>
       </form>
     </section>
 
     <section class="estate-listing-section" id="estate-listings" aria-labelledby="estate-listing-title">
       <div class="estate-section-heading">
-        <p class="estate-eyebrow"><span></span> Una selezione speciale</p>
-        <h2 id="estate-listing-title">Trova il tuo <em>posto.</em></h2>
-        <p>Case con carattere, in quartieri da vivere ogni giorno.</p>
+        <p class="estate-eyebrow"><span></span> {{ 'Una selezione speciale' | translate }}</p>
+        <h2 id="estate-listing-title">{{ 'Trova il tuo' | translate }} <em>{{ 'posto.' | translate }}</em></h2>
+        <p>{{ 'Case con carattere, in quartieri da vivere ogni giorno.' | translate }}</p>
       </div>
 
       <div class="estate-listing-toolbar">
-        <div class="estate-listing-tabs" aria-label="Filtra gli annunci">
+        <div class="estate-listing-tabs" [attr.aria-label]="'Filtra gli annunci' | translate">
           <button
             type="button"
             [class.active]="activeMode() === 'sale'"
             [attr.aria-pressed]="activeMode() === 'sale'"
             (click)="selectMode('sale')"
           >
-            In vendita
+            {{ 'In vendita' | translate }}
           </button>
           <button
             type="button"
@@ -118,12 +117,12 @@
             [attr.aria-pressed]="activeMode() === 'rent'"
             (click)="selectMode('rent')"
           >
-            In affitto
+            {{ 'In affitto' | translate }}
           </button>
         </div>
         <p class="estate-listing-count">
-          {{ visibleListings().length }} {{ visibleListings().length === 1 ? 'casa' : 'case' }}
-          {{ activeMode() === 'sale' ? 'in vendita' : 'in affitto' }}
+          {{ visibleListings().length }} {{ (visibleListings().length === 1 ? 'casa' : 'case') | translate }}
+          {{ (activeMode() === 'sale' ? 'In vendita' : 'In affitto') | translate }}
         </p>
       </div>
 
@@ -131,12 +130,16 @@
         @for (listing of visibleListings(); track listing.id) {
           <article class="estate-listing-card">
             <div class="estate-listing-image">
-              <img [src]="listing.image" [alt]="listing.title + ', ' + listing.neighborhood" loading="lazy" />
+              <img
+                [src]="listing.image"
+                [attr.alt]="(listing.title | translate) + ', ' + (listing.neighborhood | translate)"
+                loading="lazy"
+              />
               @if (listing.badge) {
-                <span class="estate-listing-badge">{{ listing.badge }}</span>
+                <span class="estate-listing-badge">{{ listing.badge | translate }}</span>
               }
               <span class="estate-listing-mode">
-                {{ listing.mode === 'sale' ? 'Vendita' : 'Affitto' }}
+                {{ (listing.mode === 'sale' ? 'Vendita' : 'Affitto') | translate }}
               </span>
             </div>
             <div class="estate-listing-content">
@@ -145,31 +148,31 @@
                   <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
                   <circle cx="12" cy="10" r="2.5" />
                 </svg>
-                {{ listing.neighborhood }}
+                {{ listing.neighborhood | translate }}
               </p>
-              <h3>{{ listing.title }}</h3>
+              <h3>{{ listing.title | translate }}</h3>
               <div class="estate-listing-facts">
                 <span>
-                  {{ listing.bedrooms }} {{ listing.bedrooms === 1 ? 'camera' : 'camere' }}
+                  {{ listing.bedrooms }} {{ (listing.bedrooms === 1 ? 'camera' : 'camere') | translate }}
                 </span>
                 <span>
-                  {{ listing.bathrooms }} {{ listing.bathrooms === 1 ? 'bagno' : 'bagni' }}
+                  {{ listing.bathrooms }} {{ (listing.bathrooms === 1 ? 'bagno' : 'bagni') | translate }}
                 </span>
                 <span>{{ listing.area }} m<sup>2</sup></span>
               </div>
               <div class="estate-listing-bottom">
                 <p class="estate-listing-price">
-                  <strong>{{ listing.price }}</strong>
+                  <strong>{{ formatPrice(listing.price) }}</strong>
                   @if (listing.mode === 'rent') {
-                    <span>/ mese</span>
+                    <span>{{ '/ mese' | translate }}</span>
                   }
                 </p>
                 <a
                   href="#estate-contact"
                   (click)="navigateToSection($event, 'estate-contact')"
-                  [attr.aria-label]="'Richiedi informazioni per ' + listing.title"
+                  [attr.aria-label]="('Richiedi informazioni per' | translate) + ' ' + (listing.title | translate)"
                 >
-                  Scopri <span aria-hidden="true">↗</span>
+                  {{ 'Scopri' | translate }} <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
@@ -177,9 +180,9 @@
         } @empty {
           <div class="estate-empty-state">
             <span aria-hidden="true">⌕</span>
-            <h3>Nessuna casa in questa zona, per ora.</h3>
-            <p>Prova con un altro quartiere o guarda tutte le nostre proposte.</p>
-            <button type="button" (click)="resetSearch()">Mostra tutti gli annunci</button>
+            <h3>{{ 'Nessuna casa in questa zona, per ora.' | translate }}</h3>
+            <p>{{ 'Prova con un altro quartiere o guarda tutte le nostre proposte.' | translate }}</p>
+            <button type="button" (click)="resetSearch()">{{ 'Mostra tutti gli annunci' | translate }}</button>
           </div>
         }
       </div>
@@ -189,54 +192,53 @@
       <div class="estate-approach-photo">
         <img
           src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85"
-          alt="Angolo accogliente di un appartamento curato"
+          [attr.alt]="'Angolo accogliente di un appartamento curato' | translate"
           loading="lazy"
         />
-        <span>La bellezza dei dettagli, la serenità di una scelta consapevole.</span>
+        <span>{{ 'La bellezza dei dettagli, la serenità di una scelta consapevole.' | translate }}</span>
       </div>
       <div class="estate-approach-copy">
-        <p class="estate-eyebrow"><span></span> Più vicini a casa</p>
-        <h2>Non solo metri quadri.<br /><em>Un posto tuo.</em></h2>
+        <p class="estate-eyebrow"><span></span> {{ 'Più vicini a casa' | translate }}</p>
+        <h2>{{ 'Non solo metri quadri.' | translate }}<br /><em>{{ 'Un posto tuo.' | translate }}</em></h2>
         <p>
-          Ogni ricerca parte da quello che conta per te. Ti accompagniamo tra quartieri, spazi e
-          possibilità, con attenzione ai dettagli e zero fretta.
+          {{ 'Ogni ricerca parte da quello che conta per te. Ti accompagniamo tra quartieri, spazi e possibilità, con attenzione ai dettagli e zero fretta.' | translate }}
         </p>
         <a
           href="#estate-contact"
           (click)="navigateToSection($event, 'estate-contact')"
-          >Raccontaci cosa cerchi <span aria-hidden="true">↗</span></a
+          >{{ 'Raccontaci cosa cerchi' | translate }} <span aria-hidden="true">↗</span></a
         >
       </div>
     </section>
 
     <section class="estate-contact" id="estate-contact">
       <div class="estate-contact-copy">
-        <p class="estate-eyebrow"><span></span> Il primo passo è una conversazione</p>
-        <h2>La tua prossima casa<br />comincia da <em>qui.</em></h2>
-        <p>Lasciaci un recapito: ti ricontatteremo per capire insieme cosa stai cercando.</p>
+        <p class="estate-eyebrow"><span></span> {{ 'Il primo passo è una conversazione' | translate }}</p>
+        <h2>{{ 'La tua prossima casa' | translate }}<br />{{ 'comincia da' | translate }} <em>{{ 'qui.' | translate }}</em></h2>
+        <p>{{ 'Lasciaci un recapito: ti ricontatteremo per capire insieme cosa stai cercando.' | translate }}</p>
       </div>
       <form class="estate-contact-form" (submit)="submitContact($event)">
         <label>
-          <span>Il tuo nome</span>
-          <input name="name" autocomplete="name" placeholder="Come ti chiami?" required />
+          <span>{{ 'Il tuo nome' | translate }}</span>
+          <input name="name" autocomplete="name" [placeholder]="'Come ti chiami?' | translate" required />
         </label>
         <label>
-          <span>La tua email</span>
+          <span>{{ 'La tua email' | translate }}</span>
           <input
             name="email"
             type="email"
             autocomplete="email"
-            placeholder="nome@email.it"
+            [placeholder]="'nome@email.it' | translate"
             required
           />
         </label>
         @if (contactSubmitted()) {
           <p class="estate-contact-success" aria-live="polite">
-            Grazie! Questa è una demo: nessun dato è stato inviato o salvato.
+            {{ 'Grazie! Questa è una demo: nessun dato è stato inviato o salvato.' | translate }}
           </p>
         } @else {
-          <button type="submit">Parliamone <span aria-hidden="true">↗</span></button>
-          <p class="estate-contact-note">Prototipo dimostrativo. I dati non vengono inviati.</p>
+          <button type="submit">{{ 'Parliamone' | translate }} <span aria-hidden="true">↗</span></button>
+          <p class="estate-contact-note">{{ 'Prototipo dimostrativo. I dati non vengono inviati.' | translate }}</p>
         }
       </form>
     </section>
@@ -247,7 +249,7 @@
       <span class="estate-brand-mark" aria-hidden="true">C</span>
       <span>casa<span>chiara</span></span>
     </a>
-    <span>Un posto da chiamare casa.</span>
-    <a href="#estate-top" (click)="navigateToSection($event, 'estate-top')">Torna su ↑</a>
+    <span>{{ 'Un posto da chiamare casa.' | translate }}</span>
+    <a href="#estate-top" (click)="navigateToSection($event, 'estate-top')">{{ 'Torna su ↑' | translate }}</a>
   </footer>
 </div>

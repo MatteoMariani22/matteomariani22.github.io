@@ -1,7 +1,8 @@
 import { Component, HostListener, OnDestroy, signal } from '@angular/core';
+import { TranslatePipe } from '../../i18n/language';
 
 @Component({
-  imports: [],
+  imports: [TranslatePipe],
   selector: 'app-footer',
   styleUrl: './footer.scss',
   templateUrl: './footer.html',

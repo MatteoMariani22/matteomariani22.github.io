@@ -21,9 +21,30 @@
 
 .brand,
 .nav-links,
-.social-links {
+.social-links,
+.header-actions {
   align-items: center;
   display: flex;
+}
+
+.header-actions {
+  gap: 0.35rem;
+}
+
+.language-toggle {
+  align-items: center;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0.55rem;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.15rem;
+  height: 2.5rem;
+  justify-content: center;
+  padding: 0 0.55rem;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
 }
 
 .brand {
@@ -62,7 +83,7 @@
 .menu-panel {
   align-items: center;
   display: flex;
-  gap: 2rem;
+  gap: 1rem;
 }
 
 .nav-links {
@@ -116,6 +137,11 @@
 
   .nav-link:hover::after {
     transform: scaleX(1);
+  }
+
+  .language-toggle:hover {
+    background: rgba(148, 163, 184, 0.22);
+    transform: translateY(-1px);
   }
 }
 
@@ -183,6 +209,11 @@
     grid-template-columns: minmax(0, 1fr) auto;
     min-height: 4rem;
     padding: 0.75rem 0.85rem;
+  }
+
+  .header-actions {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .menu-toggle {

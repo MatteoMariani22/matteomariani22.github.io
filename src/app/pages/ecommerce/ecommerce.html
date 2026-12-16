@@ -1,25 +1,25 @@
 <div class="shop" id="shop-top">
   <div class="announcement">
-    A small example of e-commerce.<span>It can be developed according to your requirements.</span>
+    {{ 'Un piccolo esempio di e-commerce.' | translate }}<span>{{ 'Può essere sviluppato secondo le tue esigenze.' | translate }}</span>
   </div>
 
   <header class="shop-header">
     <a
       class="shop-brand"
       href="#shop-top"
-      (click)="navigateToSection($event, 'shop-top', 'All')"
-      aria-label="Studio Goods home"
-      >e-commerce<i>.</i><span>example</span></a
+      (click)="navigateToSection($event, 'shop-top', 'Tutti')"
+      [attr.aria-label]="'Pagina iniziale dello store' | translate"
+      >studio<span>{{ 'articoli' | translate }}</span><i>.</i></a
     >
-    <nav class="shop-nav" aria-label="Shop navigation">
-      <a href="#collection" (click)="navigateToSection($event, 'collection', 'All')">Shop all</a>
-      <a href="#collection" (click)="navigateToSection($event, 'collection', 'Home')">Home</a>
-      <a href="#collection" (click)="navigateToSection($event, 'collection', 'Tech')"
-        >Everyday tech</a
+    <nav class="shop-nav" [attr.aria-label]="'Navigazione dello store' | translate">
+      <a href="#collection" (click)="navigateToSection($event, 'collection', 'Tutti')">{{ 'Tutti' | translate }}</a>
+      <a href="#collection" (click)="navigateToSection($event, 'collection', 'Casa')">{{ 'Casa' | translate }}</a>
+      <a href="#collection" (click)="navigateToSection($event, 'collection', 'Tecnologia')"
+        >{{ 'Tecnologia' | translate }}</a
       >
-      <a href="#story" (click)="navigateToSection($event, 'story')">Our approach</a>
+      <a href="#story" (click)="navigateToSection($event, 'story')">{{ 'Il nostro approccio' | translate }}</a>
     </nav>
-    <button class="bag-button" type="button" (click)="openCart()" aria-label="Open shopping bag">
+    <button class="bag-button" type="button" (click)="openCart()" [attr.aria-label]="'Apri il carrello' | translate">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 4h2l2.2 10.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L21 8H6" />
         <circle cx="9.5" cy="20" r="1" />
@@ -32,55 +32,68 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Objects for the everyday</p>
-        <h1>Good things.<br /><em>Made to stay.</em></h1>
+        <p class="eyebrow">{{ 'Oggetti per ogni giorno' | translate }}</p>
+        <h1>{{ 'Prodotti validi.' | translate }}<br /><em>{{ 'Fatti per durare.' | translate }}</em></h1>
         <p class="hero-description">
-          Considered essentials for slower mornings, lighter living, and everything in between.
+          {{ 'Essenziali scelti con cura per mattine più lente, una vita più leggera e tutto ciò che sta in mezzo.' | translate }}
         </p>
         <a
           class="button button-dark"
           href="#collection"
-          (click)="navigateToSection($event, 'collection', 'All')"
-          >Explore the collection <span aria-hidden="true">↘</span></a
+          (click)="navigateToSection($event, 'collection', 'Tutti')"
+          >{{ 'Esplora la collezione' | translate }} <span aria-hidden="true">↘</span></a
         >
         <div class="hero-note">
-          <span class="note-stars">★★★★★</span> Thoughtfully selected. Always useful.
+          <span class="note-stars">★★★★★</span> {{ 'Scelti con cura. Sempre utili.' | translate }}
+          <span class="note-stars">★★★★</span> {{ 'Ottimi prodotti, consigliatissimo.' | translate }}
+          <span class="note-stars">★★★★★</span> {{ 'Help Desk veloce e funzionale.' | translate }}
         </div>
       </div>
-      <div class="hero-art" aria-label="A calm, sunlit still life of everyday objects" role="img">
-        <div class="sun"></div>
-        <div class="art-shelf"></div>
-        <div class="art-vase"><span></span></div>
-        <div class="art-book book-one"></div>
-        <div class="art-book book-two"></div>
-        <div class="art-lamp"><span></span><i></i></div>
-        <div class="art-caption">The Sunday edit · 01</div>
+      <div
+        class="hero-art"
+        [attr.aria-label]="'Selezione di prodotti: macchina da caffè, tablet e telescopio' | translate"
+        role="img"
+      >
+        <img
+          class="hero-product hero-product-coffee"
+          src="/assets/e-commerce/home/coffee-shop.svg"
+          alt=""
+        />
+        <img
+          class="hero-product hero-product-tablet"
+          src="/assets/e-commerce/tech/tablet.svg"
+          alt=""
+        />
+        <img
+          class="hero-product hero-product-telescope"
+          src="/assets/e-commerce/accessories/telescope.svg"
+          alt=""
+        />
+        <div class="art-caption">{{ 'Oggetti per ogni giorno' | translate }}</div>
       </div>
-      <span class="hero-index">01 — 06</span>
     </section>
 
     <section class="collection section-shell" id="collection" aria-labelledby="collection-title">
       <div class="section-topline">
         <div>
-          <p class="eyebrow">The good stuff</p>
-          <h2 id="collection-title">Find your everyday favourite.</h2>
+          <p class="eyebrow">{{ 'Solo il meglio' | translate }}</p>
+          <h2 id="collection-title">{{ 'Trova il tuo preferito quotidiano.' | translate }}</h2>
         </div>
-        <p class="collection-count">01 / 06 — Curated essentials</p>
       </div>
 
       <div class="collection-controls">
-        <div class="category-list" aria-label="Filter products by category">
+        <div class="category-list" [attr.aria-label]="'Filtra i prodotti per categoria' | translate">
           @for (category of categories; track category) {
             <button
               type="button"
               [class.active]="activeCategory() === category"
               (click)="selectCategory(category)"
             >
-              {{ category }}
+              {{ category | translate }}
             </button>
           }
         </div>
-        <span class="showing-count">Showing {{ visibleProducts().length }} pieces</span>
+        <span class="showing-count">{{ visibleProducts().length }} {{ 'prodotti' | translate }}</span>
       </div>
 
       <div class="product-grid">
@@ -88,27 +101,22 @@
           <article class="product-card">
             <div class="product-art" [style.--product-color]="product.color">
               @if (product.badge) {
-                <span class="product-badge">{{ product.badge }}</span>
+                <span class="product-badge">{{ product.badge | translate }}</span>
               }
-              <span
-                class="product-object"
-                [class]="'product-object object-' + product.id"
-                aria-hidden="true"
-                >{{ product.visual }}</span
-              >
+              <img class="product-object" [src]="product.visual" [attr.alt]="product.name | translate" />
               <button
                 class="quick-add"
                 type="button"
                 (click)="addToCart(product)"
-                [attr.aria-label]="'Add ' + product.name + ' to bag'"
+                [attr.aria-label]="'Aggiungi al carrello' | translate"
               >
-                <span aria-hidden="true">+</span> Add to bag
+                <span aria-hidden="true">+</span> {{ 'Aggiungi al carrello' | translate }}
               </button>
             </div>
             <div class="product-info">
               <div>
-                <h3>{{ product.name }}</h3>
-                <p>{{ product.description }}</p>
+                <h3>{{ product.name | translate }}</h3>
+                <p>{{ product.description | translate }}</p>
               </div>
               <span class="product-price">{{ formatPrice(product.price) }}</span>
             </div>
@@ -119,24 +127,23 @@
     </section>
 
     <section class="story" id="story">
-      <p class="eyebrow">A little more considered</p>
-      <h2>Less, but <em>better.</em></h2>
+      <p class="eyebrow">{{ 'Un po’ più attento' | translate }}</p>
+      <h2>{{ 'Meno, ma' | translate }} <em>{{ 'meglio.' | translate }}</em></h2>
       <p>
-        We look for the pieces that earn their place: thoughtful materials, honest design, and the
-        kind of quality you notice every day.
+        {{ 'Cerchiamo i prodotti che meritano il loro posto: materiali curati, design autentico e una qualità che si nota ogni giorno.' | translate }}
       </p>
-      <a href="#collection" (click)="navigateToSection($event, 'collection', 'All')"
-        >Meet your new favourites <span aria-hidden="true">↗</span></a
+      <a href="#collection" (click)="navigateToSection($event, 'collection', 'Tutti')"
+        >{{ 'Scopri i tuoi nuovi preferiti' | translate }} <span aria-hidden="true">↗</span></a
       >
     </section>
   </main>
 
   <footer class="shop-footer">
-    <a class="shop-brand" href="#shop-top" (click)="navigateToSection($event, 'shop-top', 'All')"
-      >studio<span>goods</span><i>.</i></a
+    <a class="shop-brand" href="#shop-top" (click)="navigateToSection($event, 'shop-top', 'Tutti')"
+      >studio<span>{{ 'articoli' | translate }}</span><i>.</i></a
     >
-    <span>A demo store — made for exploring.</span>
-    <a routerLink="/" fragment="portfolio">Back to portfolio ↗</a>
+    <span>{{ 'Uno store demo — pensato per essere esplorato.' | translate }}</span>
+    <a routerLink="/" fragment="portfolio">{{ 'Torna al portfolio ↗' | translate }}</a>
   </footer>
 
   @if (cartOpen()) {
@@ -148,16 +155,16 @@
       >
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">Your selection</p>
+            <p class="eyebrow">{{ 'La tua selezione' | translate }}</p>
             <h2 id="cart-title">
-              Your bag <span>({{ cartCount() }})</span>
+              {{ 'Il tuo carrello' | translate }} <span>({{ cartCount() }})</span>
             </h2>
           </div>
           <button
             class="icon-button"
             type="button"
             (click)="closeOverlays()"
-            aria-label="Close bag"
+            [attr.aria-label]="'Chiudi il carrello' | translate"
           >
             ×
           </button>
@@ -166,10 +173,10 @@
         @if (cartItems().length === 0) {
           <div class="empty-cart">
             <span aria-hidden="true">✳</span>
-            <h3>A good place to start.</h3>
-            <p>Your bag is waiting for something lovely.</p>
+            <h3>{{ 'Un ottimo punto di partenza.' | translate }}</h3>
+            <p>{{ 'Il tuo carrello aspetta qualcosa di speciale.' | translate }}</p>
             <button class="button button-dark" type="button" (click)="closeOverlays()">
-              Explore the collection
+              {{ 'Esplora la collezione' | translate }}
             </button>
           </div>
         } @else {
@@ -177,16 +184,16 @@
             @for (item of cartItems(); track item.product.id) {
               <article class="cart-item">
                 <div class="cart-product-art" [style.--product-color]="item.product.color">
-                  <span>{{ item.product.visual }}</span>
+                  <img [src]="item.product.visual" [attr.alt]="item.product.name | translate" />
                 </div>
                 <div class="cart-product-info">
-                  <h3>{{ item.product.name }}</h3>
+                  <h3>{{ item.product.name | translate }}</h3>
                   <p>{{ formatPrice(item.product.price) }}</p>
                   <div class="quantity-control">
                     <button
                       type="button"
                       (click)="changeQuantity(item.product.id, -1)"
-                      [attr.aria-label]="'Remove one ' + item.product.name"
+                      [attr.aria-label]="'Rimuovi uno' | translate"
                     >
                       −
                     </button>
@@ -194,7 +201,7 @@
                     <button
                       type="button"
                       (click)="changeQuantity(item.product.id, 1)"
-                      [attr.aria-label]="'Add one ' + item.product.name"
+                      [attr.aria-label]="'Aggiungi uno' | translate"
                     >
                       +
                     </button>
@@ -206,23 +213,23 @@
           </div>
           <div class="cart-summary">
             <p>
-              <span>Subtotal</span><span>{{ formatPrice(subtotal()) }}</span>
+              <span>{{ 'Subtotale' | translate }}</span><span>{{ formatPrice(subtotal()) }}</span>
             </p>
             <p>
-              <span>Shipping</span
-              ><span>{{ shipping() === 0 ? 'Complimentary' : formatPrice(shipping()) }}</span>
+              <span>{{ 'Spedizione' | translate }}</span
+              ><span>{{ shipping() === 0 ? ('Gratuita' | translate) : formatPrice(shipping()) }}</span>
             </p>
             <p class="summary-total">
-              <span>Total</span><strong>{{ formatPrice(total()) }}</strong>
+              <span>{{ 'Totale' | translate }}</span><strong>{{ formatPrice(total()) }}</strong>
             </p>
             <button
               class="button button-dark checkout-button"
               type="button"
               (click)="startCheckout()"
             >
-              Continue to checkout <span aria-hidden="true">→</span>
+              {{ 'Continua al pagamento' | translate }} <span aria-hidden="true">→</span>
             </button>
-            <small>Demo checkout only — no real payment will be taken.</small>
+            <small>{{ 'Solo pagamento demo — nessun addebito reale.' | translate }}</small>
           </div>
         }
       </aside>
@@ -238,14 +245,14 @@
       >
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">Almost yours</p>
-            <h2 id="checkout-title">{{ orderPlaced() ? 'Order received' : 'Checkout' }}</h2>
+            <p class="eyebrow">{{ 'Quasi tuo' | translate }}</p>
+            <h2 id="checkout-title">{{ (orderPlaced() ? 'Ordine ricevuto' : 'Pagamento') | translate }}</h2>
           </div>
           <button
             class="icon-button"
             type="button"
             (click)="closeOverlays()"
-            aria-label="Close checkout"
+            [attr.aria-label]="'Chiudi il pagamento' | translate"
           >
             ×
           </button>
@@ -254,22 +261,28 @@
         @if (orderPlaced()) {
           <div class="order-success">
             <span class="success-mark" aria-hidden="true">✓</span>
-            <h3>That was easy.</h3>
-            <p>Your demo order is confirmed. No payment was processed and no details were saved.</p>
+            <h3>{{ 'È stato semplice.' | translate }}</h3>
+            <p>
+              {{ 'Il tuo ordine demo è confermato. Nessun pagamento è stato elaborato e nessun dato è stato salvato.' | translate }}
+            </p>
             <button class="button button-dark" type="button" (click)="closeOverlays()">
-              Back to the shop
+              {{ 'Torna allo store' | translate }}
             </button>
           </div>
         } @else {
           <form class="checkout-form" (submit)="placeOrder($event)">
             <div class="checkout-total">
-              <span>Order total</span><strong>{{ formatPrice(total()) }}</strong>
+              <span>{{ 'Totale ordine' | translate }}</span><strong>{{ formatPrice(total()) }}</strong>
             </div>
             <label class="field-label"
-              >Your name<input name="name" autocomplete="name" placeholder="Alex Morgan" required
+              >{{ 'Nome e cognome' | translate }}<input
+                name="name"
+                autocomplete="name"
+                [placeholder]="'Mario Rossi' | translate"
+                required
             /></label>
             <label class="field-label"
-              >Email address<input
+              >{{ 'Indirizzo email' | translate }}<input
                 name="email"
                 type="email"
                 autocomplete="email"
@@ -278,7 +291,7 @@
             /></label>
 
             <fieldset class="payment-options">
-              <legend>Choose how to pay</legend>
+              <legend>{{ 'Scegli come pagare' | translate }}</legend>
               <button
                 type="button"
                 class="payment-option"
@@ -286,7 +299,7 @@
                 [attr.aria-pressed]="paymentMethod() === 'card'"
                 (click)="paymentMethod.set('card')"
               >
-                <span class="radio-dot"></span><span>Credit or debit card</span
+                <span class="radio-dot"></span><span>{{ 'Carta di credito o debito' | translate }}</span
                 ><span class="payment-logos">VISA · MC</span>
               </button>
               <button
@@ -297,14 +310,14 @@
                 (click)="paymentMethod.set('paypal')"
               >
                 <span class="radio-dot"></span><span class="paypal-wordmark">PayPal</span
-                ><span class="payment-subtext">Demo option</span>
+                ><span class="payment-subtext">{{ 'Opzione demo' | translate }}</span>
               </button>
             </fieldset>
 
             @if (paymentMethod() === 'card') {
               <div class="card-fields">
                 <label class="field-label"
-                  >Card number<input
+                  >{{ 'Numero carta' | translate }}<input
                     name="cardNumber"
                     inputmode="numeric"
                     autocomplete="cc-number"
@@ -313,14 +326,14 @@
                 /></label>
                 <div class="field-row">
                   <label class="field-label"
-                    >Expiry date<input
+                    >{{ 'Data di scadenza' | translate }}<input
                       name="expiry"
                       autocomplete="cc-exp"
                       placeholder="MM / YY"
                       required
                   /></label>
                   <label class="field-label"
-                    >Security code<input
+                    >{{ 'Codice di sicurezza' | translate }}<input
                       name="cvc"
                       inputmode="numeric"
                       autocomplete="cc-csc"
@@ -331,15 +344,15 @@
               </div>
             } @else {
               <div class="paypal-note">
-                You selected PayPal. This demo will not redirect or connect to a real account.
+                {{ 'Hai selezionato PayPal. Questa demo non reindirizza né si collega a un account reale.' | translate }}
               </div>
             }
 
             <p class="demo-disclaimer">
-              Demo only. Payment details are not sent, stored, or processed.
+              {{ 'Solo demo. I dati di pagamento non vengono inviati, salvati o elaborati.' | translate }}
             </p>
             <button class="button button-dark checkout-button" type="submit">
-              Place demo order · {{ formatPrice(total()) }}
+              {{ "Effettua l'ordine demo" | translate }} · {{ formatPrice(total()) }}
             </button>
           </form>
         }

@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
+import { TranslatePipe } from '../../i18n/language';
 
 @Component({
   selector: 'app-skills',
   standalone: true,
+  imports: [TranslatePipe],
   styleUrl: './skills.scss',
   templateUrl: './skills.html',
 })

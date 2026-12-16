@@ -4,38 +4,45 @@
   <section class="prototype-content" aria-labelledby="prototype-title">
     <a class="back-link" href="/#portfolio" (click)="backToPortfolio($event)">
       <span aria-hidden="true">&larr;</span>
-      Back to portfolio
+      {{ 'Torna al portfolio' | translate }}
     </a>
 
     <div class="prototype-heading">
-      <p class="prototype-eyebrow">{{ eyebrow }}</p>
+      <p class="prototype-eyebrow">{{ eyebrow | translate }}</p>
       <span class="prototype-index">{{ index }}</span>
-      <h1 id="prototype-title">{{ title }}</h1>
-      <p class="prototype-description">{{ description }}</p>
+      <h1 id="prototype-title">{{ title | translate }}</h1>
+      <p class="prototype-description">{{ description | translate }}</p>
     </div>
 
-    <div class="preview-window" [class.image-only]="!isEcommerce && image !== ''">
+    <div class="preview-window" [class.image-only]="prototype === 'showImage'">
       <div class="preview-bar">
         <span></span>
         <span></span>
         <span></span>
         <span class="preview-address">{{ urlexample }}</span>
       </div>
-      <div class="preview-body" [class.work-in-progress-state]="workInProgress">
-        @if (isEcommerce) {
-          <app-ecommerce />
-        } @else if (isRealEstate) {
-          <app-real-estate />
-        } @else if (image != '') {
-          <img class="project-image" [src]="'/assets/projects/' + image" [alt]="altImage" />
-        } @else if (workInProgress) {
-          <div class="work-in-progress">
-            <span class="work-in-progress-mark" aria-hidden="true">✳</span>
-            <p>Work in progress</p>
-            <span class="work-in-progress-caption">Something good is taking shape</span>
-          </div>
-        } @else if (body != '') {
-          {{ body }}
+      <div class="preview-body" [class.work-in-progress-state]="prototype === 'workInProgress'">
+        @switch (prototype) {
+          @case ('ecommerce') {
+            <app-ecommerce />
+          }
+          @case ('realEstate') {
+            <app-real-estate />
+          }
+          @case ('usedCars') {
+            <app-used-cars />
+          }
+          @case ('showImage') {
+            <img class="project-image" [src]="'/assets/projects/' + image" [attr.alt]="altImage | translate" />
+          }
+          @case ('workInProgress')
+          @default {
+            <div class="work-in-progress">
+              <span class="work-in-progress-mark" aria-hidden="true">✳</span>
+              <p>{{ 'Lavori in corso' | translate }}</p>
+              <span class="work-in-progress-caption">{{ 'Qualcosa di valido sta prendendo forma' | translate }}</span>
+            </div>
+          }
         }
       </div>
     </div>

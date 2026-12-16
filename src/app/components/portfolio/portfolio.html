@@ -1,21 +1,21 @@
 <section class="content-section portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
   <div class="section-heading">
-    <p translate="no" class="section-eyebrow">Portfolio</p>
+    <p class="section-eyebrow">{{ 'Portfolio' | translate }}</p>
     <h2 id="portfolio-title">
-      Website, app prototype and Projects with<br /><span>purpose and precision.</span>
+      {{ 'Siti web, prototipi di app e progetti con' | translate }}<br /><span>{{ 'obiettivi e precisione.' | translate }}</span>
     </h2>
   </div>
 
   <div class="prototype-heading"></div>
 
-  <div class="prototype-list" aria-label="Prototype links">
+  <div class="prototype-list" [attr.aria-label]="'Collegamenti ai prototipi' | translate">
     <a
       class="prototype-link"
       routerLink="/prototypes/ecommerce"
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">01</span>
-      <span class="prototype-name">E-commerce prototype</span>
+      <span class="prototype-name">{{ 'Esempio di e-commerce' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -24,7 +24,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">02</span>
-      <span class="prototype-name">Real estate agency landing page</span>
+      <span class="prototype-name">{{ 'Sito web Agenzia immobiliare' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -33,7 +33,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">03</span>
-      <span class="prototype-name">Used car dealership website</span>
+      <span class="prototype-name">{{ 'Sito web Auto usate e noleggio' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -42,7 +42,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">04</span>
-      <span class="prototype-name">Flutter e-commerce app</span>
+      <span class="prototype-name">{{ 'App e-commerce Flutter' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -51,7 +51,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">05</span>
-      <span class="prototype-name">Flutter cinema booking app</span>
+      <span class="prototype-name">{{ 'App Flutter per prenotazione cinema' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
 
@@ -61,7 +61,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">06</span>
-      <span class="prototype-name">Allianz transition</span>
+      <span class="prototype-name">{{ 'Allianz transition' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -70,7 +70,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">07</span>
-      <span class="prototype-name">Allianz Insurance</span>
+      <span class="prototype-name">{{ 'Allianz Insurance' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -79,7 +79,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">08</span>
-      <span class="prototype-name">Allianz Bank Magazine App</span>
+      <span class="prototype-name">{{ 'Allianz Bank Magazine App' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -88,7 +88,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">09</span>
-      <span class="prototype-name">Generali Italia Security Lead</span>
+      <span class="prototype-name">{{ 'Generali Italia Security Lead' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -97,7 +97,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">10</span>
-      <span class="prototype-name">Turin Municipality Drone Tracker</span>
+      <span class="prototype-name">{{ 'Turin Municipality Drone Tracker' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -106,7 +106,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">11</span>
-      <span class="prototype-name">Financial Education (Banca d'Italia)</span>
+      <span class="prototype-name">{{ "Financial Education (Banca d'Italia)" | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -115,7 +115,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">12</span>
-      <span class="prototype-name">Automotive &amp; Bluetooth</span>
+      <span class="prototype-name">{{ 'Automotive & Bluetooth' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -124,7 +124,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">13</span>
-      <span class="prototype-name">Bluetooth Custom Plugins</span>
+      <span class="prototype-name">{{ 'Bluetooth Custom Plugins' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -133,7 +133,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">14</span>
-      <span class="prototype-name">Bluetooth Real-Time Console</span>
+      <span class="prototype-name">{{ 'Bluetooth Real-Time Console' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
     <a
@@ -142,7 +142,7 @@
       (click)="rememberPrototypePosition()"
     >
       <span class="prototype-number">15</span>
-      <span class="prototype-name">High-Precision Measurement Monitor</span>
+      <span class="prototype-name">{{ 'High-Precision Measurement Monitor' | translate }}</span>
       <span class="prototype-arrow" aria-hidden="true">&nearr;</span>
     </a>
   </div>

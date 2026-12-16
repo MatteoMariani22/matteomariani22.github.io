@@ -1,37 +1,29 @@
 <header class="site-header" id="top">
-  <nav class="nav-shell" aria-label="Main navigation">
-    <a class="brand" href="#home" (click)="closeMenu()" aria-label="Matteo Mariani home">
+  <nav class="nav-shell" [attr.aria-label]="'Navigazione principale' | translate">
+    <a
+      class="brand"
+      href="#home"
+      (click)="closeMenu()"
+      [attr.aria-label]="'Matteo Mariani, pagina iniziale' | translate"
+    >
       <div class="brand-mark" aria-hidden="true">
         <img class="brand-logo" src="/assets/logo.svg" alt="" />
       </div>
       <span class="brand-name"><span>Matteo</span> Mariani</span>
     </a>
 
-    <button
-      class="menu-toggle"
-      type="button"
-      [attr.aria-expanded]="isMenuOpen()"
-      aria-controls="main-menu"
-      aria-label="Toggle navigation menu"
-      (click)="toggleMenu()"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
     <div id="main-menu" class="menu-panel" [class.is-open]="isMenuOpen()">
       <div class="nav-links">
-        <a translate="no" class="nav-link active" href="#home" (click)="closeMenu()">Home</a>
-        <a translate="no" class="nav-link" href="#about" (click)="closeMenu()">About</a>
-        <a translate="no" class="nav-link" href="#portfolio" (click)="closeMenu()">Portfolio</a>
-        <a translate="no" class="nav-link" href="#skills" (click)="closeMenu()">Skills</a>
-        <a translate="no" class="nav-link" href="#contact" (click)="closeMenu()">Contact</a>
+        <a class="nav-link active" href="#home" (click)="closeMenu()">Home</a>
+        <a class="nav-link" href="#about" (click)="closeMenu()">{{ 'Chi sono' | translate }}</a>
+        <a class="nav-link" href="#portfolio" (click)="closeMenu()">Portfolio</a>
+        <a class="nav-link" href="#skills" (click)="closeMenu()">{{ 'Skills' | translate }}</a>
+        <a class="nav-link" href="#contact" (click)="closeMenu()">{{ 'Contatti' | translate }}</a>
       </div>
 
       <span class="nav-divider" aria-hidden="true"></span>
 
-      <div class="social-links" aria-label="Social links">
+      <div class="social-links" [attr.aria-label]="'Collegamenti social' | translate">
         <a
           class="social-link"
           href="https://github.com/MatteoMariani22"
@@ -83,6 +75,33 @@
           </svg>
         </a>
       </div>
+    </div>
+    <div class="header-actions">
+      <button
+        class="language-toggle"
+        type="button"
+        [attr.aria-label]="
+          (language.locale() === 'it' ? 'Passa all’inglese' : 'Passa all’italiano') | translate
+        "
+        [attr.title]="
+          (language.locale() === 'it' ? 'Passa all’inglese' : 'Passa all’italiano') | translate
+        "
+        (click)="language.toggle()"
+      >
+        <span aria-hidden="true">{{ language.locale() === 'it' ? '🇮🇹' : '🇬🇧' }}</span>
+      </button>
+      <button
+        class="menu-toggle"
+        type="button"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="main-menu"
+        [attr.aria-label]="'Apri o chiudi il menu di navigazione' | translate"
+        (click)="toggleMenu()"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </nav>
 </header>

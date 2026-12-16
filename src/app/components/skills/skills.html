@@ -1,23 +1,23 @@
 <section class="content-section skills-page-section" id="skills" aria-labelledby="skills-title">
   <div class="section-heading">
-    <p translate="no" class="section-eyebrow">Skills</p>
-    <h2 id="skills-title">The tools and practices<br /><span>behind the work.</span></h2>
+    <p class="section-eyebrow">{{ 'Skills' | translate }}</p>
+    <h2 id="skills-title">{{ 'Gli strumenti e i metodi' | translate }}<br /><span>{{ 'dietro ogni progetto.' | translate }}</span></h2>
   </div>
 
   <div class="skills-layout">
     <section class="skills-section" aria-labelledby="technical-skills-title">
       <div class="skills-heading">
-        <p translate="no" class="section-eyebrow">Technical skills</p>
-        <h3 id="technical-skills-title">Tools for building<br /><span>reliable products.</span></h3>
+        <p class="section-eyebrow">{{ 'Competenze tecniche' | translate }}</p>
+        <h3 id="technical-skills-title">{{ 'Strumenti per creare' | translate }}<br /><span>{{ 'prodotti affidabili.' | translate }}</span></h3>
       </div>
 
       <div class="skill-groups">
         @for (group of technicalSkills; track group.title) {
           <article class="skill-group">
-            <h4 translate="no">{{ group.title }}</h4>
+            <h4>{{ group.title | translate }}</h4>
             <ul>
               @for (skill of group.skills; track skill) {
-                <li translate="no">{{ skill }}</li>
+                <li>{{ skill | translate }}</li>
               }
             </ul>
           </article>
@@ -27,17 +27,17 @@
 
     <section class="skills-section" aria-labelledby="soft-skills-title">
       <div class="skills-heading">
-        <p translate="no" class="section-eyebrow">Soft skills</p>
-        <h3 id="soft-skills-title">Experience that<br /><span>moves teams forward.</span></h3>
+        <p class="section-eyebrow">{{ 'Competenze trasversali' | translate }}</p>
+        <h3 id="soft-skills-title">{{ 'Esperienza che fa' | translate }}<br /><span>{{ 'crescere i team.' | translate }}</span></h3>
       </div>
 
       <div class="skill-groups">
         @for (group of softSkills; track group.title) {
           <article class="skill-group">
-            <h4 translate="no">{{ group.title }}</h4>
+            <h4>{{ group.title | translate }}</h4>
             <ul>
               @for (skill of group.skills; track skill) {
-                <li translate="no">{{ skill }}</li>
+                <li>{{ skill | translate }}</li>
               }
             </ul>
           </article>
@@ -46,8 +46,8 @@
     </section>
   </div>
 
-  <section class="skills-carousel" aria-label="Technologies and tools">
-    <p translate="no" class="section-eyebrow">Technologies & tools</p>
+  <section class="skills-carousel" [attr.aria-label]="'Tecnologie e strumenti' | translate">
+    <p class="section-eyebrow">{{ 'Tecnologie e strumenti' | translate }}</p>
     <div class="skills-carousel-viewport">
       <div class="skills-carousel-track">
         <ul class="skills-carousel-group">

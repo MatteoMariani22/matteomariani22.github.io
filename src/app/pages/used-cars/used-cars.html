@@ -1,0 +1,263 @@
+<div class="used-cars" id="cars-top">
+  <header class="cars-header">
+    <a
+      class="cars-brand"
+      href="#cars-top"
+      (click)="navigateToSection($event, 'cars-top')"
+      [attr.aria-label]="'Shift Motors, pagina iniziale' | translate"
+    >
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>SHIFT<span class="brand-light">MOTORS</span></span>
+    </a>
+    <nav class="cars-nav" [attr.aria-label]="'Navigazione auto' | translate">
+      <a href="#cars-inventory" (click)="navigateToSection($event, 'cars-inventory', 'sale')"
+        >{{ 'Acquista' | translate }}</a
+      >
+      <a href="#cars-inventory" (click)="navigateToSection($event, 'cars-inventory', 'rent')"
+        >{{ 'Noleggia' | translate }}</a
+      >
+      <a href="#cars-services" (click)="navigateToSection($event, 'cars-services')">{{ 'Perché Shift' | translate }}</a>
+    </nav>
+    <a
+      class="cars-header-cta"
+      href="#cars-contact"
+      (click)="navigateToSection($event, 'cars-contact')"
+      >{{ 'Parliamone' | translate }} <span aria-hidden="true">↗</span></a
+    >
+  </header>
+
+  <main>
+    <section class="cars-hero">
+      <div class="hero-copy">
+        <p class="cars-eyebrow"><span></span> {{ 'Il prossimo capitolo ha quattro ruote' | translate }}</p>
+        <h1>{{ 'Non è solo' | translate }}<br />{{ 'un’auto.' | translate }}<br /><em>{{ 'È il tuo prossimo' | translate }}</em><br /><strong>{{ 'livello.' | translate }}</strong></h1>
+        <p class="hero-description">
+          {{ 'Auto usate selezionate, noleggio senza pensieri e tutta la libertà di scegliere come muoverti.' | translate }}
+        </p>
+        <div class="hero-actions">
+          <a
+            class="button button-lime"
+            href="#cars-inventory"
+            (click)="navigateToSection($event, 'cars-inventory', 'all')"
+            >{{ 'Trova la tua auto' | translate }} <span aria-hidden="true">↘</span></a
+          >
+          <a
+            class="hero-secondary-link"
+            href="#cars-services"
+            (click)="navigateToSection($event, 'cars-services')"
+            >{{ 'Scopri Shift' | translate }} <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="hero-proof">
+          <span class="proof-stars" aria-hidden="true">★★★★★</span>
+          <span>{{ 'Scelte con cura. Pronte per partire.' | translate }}</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=90"
+          [attr.alt]="'Porsche sportiva in un paesaggio montano' | translate"
+          fetchpriority="high"
+        />
+        <span class="hero-sticker"><strong>{{ 'DRIVE' | translate }}</strong><span>{{ 'YOUR WAY' | translate }}</span></span>
+        <div class="hero-visual-caption">
+          <span>{{ 'La strada è tua.' | translate }}</span>
+          <span>{{ 'VENDITA · NOLEGGIO · LIBERTÀ' | translate }}</span>
+        </div>
+        <span class="hero-visual-index">SHIFT / 001</span>
+      </div>
+
+      <form class="cars-search" (submit)="showCars($event)" [attr.aria-label]="'Cerca un’auto' | translate">
+        <div class="search-mode" role="group" [attr.aria-label]="'Tipo di offerta' | translate">
+          <button
+            type="button"
+            [class.active]="activeFilter() === 'all'"
+            [attr.aria-pressed]="activeFilter() === 'all'"
+            (click)="selectFilter('all')"
+          >
+            {{ 'Tutte' | translate }}
+          </button>
+          <button
+            type="button"
+            [class.active]="activeFilter() === 'sale'"
+            [attr.aria-pressed]="activeFilter() === 'sale'"
+            (click)="selectFilter('sale')"
+          >
+            {{ 'In vendita' | translate }}
+          </button>
+          <button
+            type="button"
+            [class.active]="activeFilter() === 'rent'"
+            [attr.aria-pressed]="activeFilter() === 'rent'"
+            (click)="selectFilter('rent')"
+          >
+            {{ 'Noleggio' | translate }}
+          </button>
+        </div>
+        <label class="search-field">
+          <span>{{ 'Che auto cerchi?' | translate }}</span>
+          <input
+            type="search"
+            name="car"
+            [placeholder]="'Modello, alimentazione...' | translate"
+            [value]="searchQuery()"
+            (input)="updateSearch($event)"
+          />
+        </label>
+        <button class="search-submit" type="submit">{{ 'Esplora lo stock' | translate }} <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+
+    <div class="cars-marquee" aria-hidden="true">
+      <span>{{ 'BUONA STRADA, ALLE TUE REGOLE' | translate }}</span><i>✳</i><span>{{ 'ACQUISTA · NOLEGGIA · PARTI' | translate }}</span
+      ><i>✳</i><span>{{ 'BUONA STRADA, ALLE TUE REGOLE' | translate }}</span><i>✳</i>
+    </div>
+
+    <section class="inventory" id="cars-inventory" aria-labelledby="inventory-title">
+      <div class="inventory-heading">
+        <div>
+          <p class="cars-eyebrow"><span></span> {{ 'Lo stock, senza compromessi' | translate }}</p>
+          <h2 id="inventory-title">{{ 'Una scelta' | translate }} <em>{{ 'che accelera.' | translate }}</em></h2>
+        </div>
+        <p>{{ 'Ogni auto controllata. Ogni dettaglio al suo posto. Il prossimo viaggio? Decidi tu.' | translate }}</p>
+      </div>
+
+      <div class="inventory-toolbar">
+        <div class="inventory-filters" role="group" [attr.aria-label]="'Filtra le auto' | translate">
+          <button
+            type="button"
+            [class.active]="activeFilter() === 'all'"
+            [attr.aria-pressed]="activeFilter() === 'all'"
+            (click)="selectFilter('all')"
+          >
+            {{ 'Tutte' | translate }}
+          </button>
+          <button
+            type="button"
+            [class.active]="activeFilter() === 'sale'"
+            [attr.aria-pressed]="activeFilter() === 'sale'"
+            (click)="selectFilter('sale')"
+          >
+            {{ 'In vendita' | translate }}
+          </button>
+          <button
+            type="button"
+            [class.active]="activeFilter() === 'rent'"
+            [attr.aria-pressed]="activeFilter() === 'rent'"
+            (click)="selectFilter('rent')"
+          >
+            {{ 'A noleggio' | translate }}
+          </button>
+        </div>
+        <span class="inventory-count">{{ visibleCars().length }} {{ 'auto selezionate' | translate }}</span>
+      </div>
+
+      <div class="car-grid">
+        @for (car of visibleCars(); track car.id) {
+          <article class="car-card">
+            <div class="car-image">
+              <img [src]="car.image" [attr.alt]="car.name | translate" loading="lazy" />
+              @if (car.badge) {
+                <span class="car-badge">{{ car.badge | translate }}</span>
+              }
+              <span class="car-mode">{{ (car.mode === 'sale' ? 'In vendita' : 'Noleggio') | translate }}</span>
+              <span class="car-number">0{{ car.id }}</span>
+            </div>
+            <div class="car-card-content">
+              <p class="car-edition">{{ car.edition | translate }}</p>
+              <h3>{{ car.name | translate }}</h3>
+              <div class="car-facts">
+                <span>{{ car.year }}</span>
+                <span>{{ car.mileage }}</span>
+                <span>{{ car.fuel | translate }}</span>
+                <span>{{ car.transmission | translate }}</span>
+              </div>
+              <div class="car-card-bottom">
+                <p class="car-price"><strong>{{ formatPrice(car.price) }}</strong><span>{{ (car.priceUnit ?? 'prezzo') | translate }}</span></p>
+                <button type="button" (click)="requestInfo(car)">
+                  {{ 'Mi interessa' | translate }} <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="cars-empty">
+            <span aria-hidden="true">⌕</span>
+            <h3>{{ 'Nessuna auto trovata.' | translate }}</h3>
+            <p>{{ 'Prova a cercare un altro modello o cambia filtro.' | translate }}</p>
+            <button type="button" (click)="searchQuery.set(''); selectFilter('all')">{{ 'Mostra tutte le auto' | translate }}</button>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="services" id="cars-services">
+      <div class="services-intro">
+        <p class="cars-eyebrow"><span></span> {{ 'Non vendiamo solo auto' | translate }}</p>
+        <h2>{{ 'Ti semplifichiamo' | translate }}<br /><em>{{ 'la strada.' | translate }}</em></h2>
+        <p>{{ 'Dal primo test drive alle chiavi in mano: ci occupiamo noi dei dettagli, tu goditi il viaggio.' | translate }}</p>
+        <a
+          href="#cars-contact"
+          (click)="navigateToSection($event, 'cars-contact')"
+          >{{ 'Conosciamoci' | translate }} <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <div class="service-list">
+        <article class="service-item">
+          <span class="service-number">01</span>
+          <div><h3>{{ 'Usato, scelto bene.' | translate }}</h3><p>{{ 'Controlli accurati e storia trasparente per guidare con fiducia.' | translate }}</p></div>
+          <span class="service-icon" aria-hidden="true">↗</span>
+        </article>
+        <article class="service-item">
+          <span class="service-number">02</span>
+          <div><h3>{{ 'Noleggio, zero pensieri.' | translate }}</h3><p>{{ 'Durata flessibile, costi chiari e l’auto giusta per il tuo momento.' | translate }}</p></div>
+          <span class="service-icon" aria-hidden="true">↗</span>
+        </article>
+        <article class="service-item">
+          <span class="service-number">03</span>
+          <div><h3>{{ 'La tua auto, valutata sul serio.' | translate }}</h3><p>{{ 'Una valutazione semplice e una proposta senza giri di parole.' | translate }}</p></div>
+          <span class="service-icon" aria-hidden="true">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="cars-contact" id="cars-contact">
+      <div class="contact-copy">
+        <p class="cars-eyebrow"><span></span> {{ 'Si parte da una chiacchierata' | translate }}</p>
+        <h2>{{ 'Troviamo la tua' | translate }}<br /><em>{{ 'prossima strada.' | translate }}</em></h2>
+        <p>{{ 'Raccontaci cosa hai in mente. Ti ricontattiamo e troviamo insieme la soluzione giusta.' | translate }}</p>
+        @if (selectedCar()) {
+          <p class="selected-car">{{ 'La tua scelta:' | translate }} <strong>{{ selectedCar() | translate }}</strong></p>
+        }
+      </div>
+      <form class="cars-contact-form" (submit)="submitContact($event)">
+        <label>
+          <span>{{ 'Nome' | translate }}</span>
+          <input name="name" autocomplete="name" [placeholder]="'Come ti chiami?' | translate" required />
+        </label>
+        <label>
+          <span>{{ 'Email' | translate }}</span>
+          <input name="email" type="email" autocomplete="email" [placeholder]="'nome@email.it' | translate" required />
+        </label>
+        @if (contactSubmitted()) {
+          <p class="contact-success" aria-live="polite">
+            {{ 'Grazie! Questa è una demo: non è stato inviato né salvato alcun dato.' | translate }}
+          </p>
+        } @else {
+          <button type="submit">{{ 'Facciamo due curve' | translate }} <span aria-hidden="true">↗</span></button>
+          <p class="form-note">{{ 'Prototipo dimostrativo. I dati non vengono inviati.' | translate }}</p>
+        }
+      </form>
+    </section>
+  </main>
+
+  <footer class="cars-footer">
+    <a class="cars-brand" href="#cars-top" (click)="navigateToSection($event, 'cars-top')">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>SHIFT<span class="brand-light">MOTORS</span></span>
+    </a>
+    <span>{{ 'La strada è tua. Noi ti diamo le chiavi.' | translate }}</span>
+    <a href="#cars-top" (click)="navigateToSection($event, 'cars-top')">{{ 'Torna su ↑' | translate }}</a>
+  </footer>
+</div>

@@ -4,11 +4,13 @@ import { Header } from '../../components/header/header';
 import { Footer } from '../../components/footer/footer';
 import { Ecommerce } from '../ecommerce/ecommerce';
 import { RealEstate } from '../real-estate/real-estate';
+import { UsedCars } from '../used-cars/used-cars';
+import { TranslatePipe } from '../../i18n/language';
 
 @Component({
   selector: 'app-prototype',
   standalone: true,
-  imports: [Header, Footer, Ecommerce, RealEstate],
+  imports: [Header, Footer, Ecommerce, RealEstate, UsedCars, TranslatePipe],
   templateUrl: './prototype.html',
   styleUrl: './prototype.scss',
 })
@@ -21,12 +23,9 @@ export class Prototype {
   readonly eyebrow = String(this.route.snapshot.data['eyebrow'] ?? 'Prototype');
   readonly description = String(this.route.snapshot.data['description'] ?? '');
   readonly index = String(this.route.snapshot.data['index'] ?? '00');
-  readonly body = String(this.route.snapshot.data['body'] ?? '');
   readonly image = String(this.route.snapshot.data['image'] ?? '');
   readonly altImage = String(this.route.snapshot.data['altImage'] ?? '');
-  readonly isEcommerce = Boolean(this.route.snapshot.data['ecommerce']);
-  readonly isRealEstate = Boolean(this.route.snapshot.data['realEstate']);
-  readonly workInProgress = Boolean(this.route.snapshot.data['workInProgress']);
+  readonly prototype = String(this.route.snapshot.data['prototype']);
 
   backToPortfolio(event: Event): void {
     event.preventDefault();
