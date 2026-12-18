@@ -1,0 +1,314 @@
+<div class="cinema-app">
+  <header class="cinema-header">
+    <button class="cinema-brand" type="button" (click)="showHome()" [attr.aria-label]="'Vai alla home cinema' | translate">
+      <span class="cinema-brand-mark" aria-hidden="true">c</span>
+      <span>cine<span class="cinema-brand-light">club</span></span>
+    </button>
+    <span class="cinema-location">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+        <circle cx="12" cy="10" r="2.2" />
+      </svg>
+      {{ 'Roma · Tutti i cinema' | translate }}
+    </span>
+  </header>
+
+  <main class="cinema-scroll">
+    @switch (page()) {
+      @case ('home') {
+        <div class="cinema-page cinema-home">
+          <section class="cinema-intro">
+            <p class="cinema-eyebrow">{{ 'IL TUO PROSSIMO FILM' | translate }}</p>
+            <h1>{{ 'Una serata' | translate }}<br /><em>{{ 'da ricordare.' | translate }}</em></h1>
+            <p>{{ 'Le storie più belle iniziano con un biglietto.' | translate }}</p>
+          </section>
+
+          <button class="featured-movie" type="button" (click)="openMovie(featuredMovie)">
+            <span class="featured-copy">
+              <span class="featured-label">{{ 'IN EVIDENZA' | translate }}</span>
+              <strong>{{ featuredMovie.title | translate }}</strong>
+              <span class="featured-meta">{{ featuredMovie.genre | translate }} · {{ featuredMovie.duration }}</span>
+              <span class="featured-price">{{ formatPrice(ticketPrice) }} · {{ 'a biglietto' | translate }}</span>
+              <span class="featured-link">{{ 'Scopri gli spettacoli' | translate }} <span aria-hidden="true">↗</span></span>
+            </span>
+            <span class="movie-art featured-art" [class]=" 'movie-art ' + featuredMovie.posterClass" aria-hidden="true"></span>
+          </button>
+
+          <section class="movie-list" id="movie-list" aria-labelledby="movie-list-title">
+            <div class="cinema-section-heading">
+              <div>
+                <p class="cinema-eyebrow">{{ 'SUL GRANDE SCHERMO' | translate }}</p>
+                <h2 id="movie-list-title">{{ 'Film in programmazione' | translate }}</h2>
+              </div>
+              <span class="movie-count">{{ movies.length }} {{ 'film' | translate }}</span>
+            </div>
+
+            <div class="movie-list-items">
+              @for (movie of movies; track movie.id) {
+                <button class="movie-row" type="button" (click)="openMovie(movie)">
+                  <span class="movie-art movie-thumb" [class]=" 'movie-art movie-thumb ' + movie.posterClass" aria-hidden="true"></span>
+                  <span class="movie-row-copy">
+                    <strong>{{ movie.title | translate }}</strong>
+                    <span>{{ movie.genre | translate }} <span aria-hidden="true">·</span> {{ movie.duration }}</span>
+                    <span class="movie-rating"><span aria-hidden="true">★</span> {{ movie.rating }} <span>·</span> {{ formatPrice(ticketPrice) }}</span>
+                  </span>
+                  <svg class="movie-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              }
+            </div>
+          </section>
+        </div>
+      }
+
+      @case ('details') {
+        <div class="cinema-page cinema-details">
+          <button class="cinema-back" type="button" (click)="goBack()">
+            <span aria-hidden="true">←</span> {{ 'Tutti i film' | translate }}
+          </button>
+          <div class="movie-art detail-art" [class]=" 'movie-art detail-art ' + selectedMovie().posterClass" aria-hidden="true">
+            <span class="detail-art-caption">{{ selectedMovie().genre | translate }}</span>
+          </div>
+
+          <div class="detail-title-row">
+            <div>
+              <p class="cinema-eyebrow">{{ 'ORA AL CINEMA' | translate }}</p>
+              <h1>{{ selectedMovie().title | translate }}</h1>
+            </div>
+            <span class="rating-pill"><span aria-hidden="true">★</span> {{ selectedMovie().rating }}</span>
+          </div>
+          <p class="movie-detail-meta">{{ selectedMovie().genre | translate }} <span>·</span> {{ selectedMovie().duration }} <span>·</span> {{ 'Per tutti' | translate }}</p>
+          <p class="movie-description">{{ selectedMovie().description | translate }}</p>
+
+          <section class="show-selection" aria-labelledby="date-title">
+            <div class="cinema-section-heading compact">
+              <h2 id="date-title">{{ 'Scegli il giorno' | translate }}</h2>
+              <span class="movie-count">{{ 'DISPONIBILI' | translate }}</span>
+            </div>
+            <div class="date-options">
+              @for (date of dates; track date) {
+                <button
+                  type="button"
+                  [class.selected]="selectedDate() === date"
+                  [attr.aria-pressed]="selectedDate() === date"
+                  (click)="selectedDate.set(date)"
+                >
+                  <span>{{ date | translate }}</span>
+                </button>
+              }
+            </div>
+          </section>
+
+          <section class="show-selection" aria-labelledby="time-title">
+            <div class="cinema-section-heading compact">
+              <h2 id="time-title">{{ 'Scegli l’orario' | translate }}</h2>
+              <span class="movie-count">{{ 'SOTTOTITOLI ITA' | translate }}</span>
+            </div>
+            <div class="time-options">
+              @for (time of showtimes; track time) {
+                <button
+                  type="button"
+                  [class.selected]="selectedTime() === time"
+                  [attr.aria-pressed]="selectedTime() === time"
+                  (click)="selectedTime.set(time)"
+                >
+                  {{ time }}
+                </button>
+              }
+            </div>
+          </section>
+
+          <div class="cinema-venue">
+            <span class="venue-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M2 20h20M9 20v-6h6v6" /></svg>
+            </span>
+            <span><strong>{{ 'Cinema Aurora' | translate }}</strong><small>{{ 'Sala 4 · Dolby Atmos' | translate }}</small></span>
+            <span class="venue-distance">2,1 km</span>
+          </div>
+
+          <button class="cinema-primary" type="button" (click)="showSeatSelection()">
+            {{ 'Scegli i posti' | translate }} <span aria-hidden="true">→</span>
+          </button>
+          <p class="demo-note">{{ 'Prenotazione demo · nessun pagamento reale' | translate }}</p>
+        </div>
+      }
+
+      @case ('seats') {
+        <div class="cinema-page cinema-seats-page">
+          <button class="cinema-back" type="button" (click)="goBack()">
+            <span aria-hidden="true">←</span> {{ 'Dettagli del film' | translate }}
+          </button>
+          <p class="cinema-eyebrow">{{ selectedMovie().title | translate }}</p>
+          <h1>{{ 'Scegli i tuoi posti' | translate }}</h1>
+          <p class="seat-session">{{ selectedDate() | translate }} · {{ selectedTime() }} <span>·</span> {{ 'Sala 4' | translate }}</p>
+
+          <div class="cinema-screen-curve"><span>{{ 'SCHERMO' | translate }}</span></div>
+          <div class="seat-map" role="group" [attr.aria-label]="'Selezione dei posti' | translate">
+            @for (row of seatRows; track row) {
+              <div class="seat-row">
+                <span class="seat-row-label">{{ row }}</span>
+                @for (column of seatColumns; track column) {
+                  <button
+                    class="seat"
+                    type="button"
+                    [class.selected]="isSeatSelected(row, column)"
+                    [class.unavailable]="isSeatUnavailable(row, column)"
+                    [disabled]="isSeatUnavailable(row, column)"
+                    [attr.aria-label]="('Posto' | translate) + ' ' + row + column"
+                    [attr.aria-pressed]="isSeatSelected(row, column)"
+                    (click)="toggleSeat(row, column)"
+                  >
+                    {{ column }}
+                  </button>
+                }
+                <span class="seat-row-label">{{ row }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="seat-legend">
+            <span><i class="seat-key"></i>{{ 'Libero' | translate }}</span>
+            <span><i class="seat-key selected"></i>{{ 'Selezionato' | translate }}</span>
+            <span><i class="seat-key unavailable"></i>{{ 'Occupato' | translate }}</span>
+          </div>
+
+          <div class="seat-summary">
+            <span>
+              <strong>{{ selectedSeats().length }}</strong> {{ 'posti selezionati' | translate }}
+              <small>{{ formatPrice(ticketPrice) }} {{ 'a biglietto' | translate }}</small>
+            </span>
+            <strong>{{ formatPrice(total()) }}</strong>
+          </div>
+          <button class="cinema-primary" type="button" [disabled]="selectedSeats().length === 0" (click)="goToCheckout()">
+            {{ 'Continua' | translate }} <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      }
+
+      @case ('checkout') {
+        <div class="cinema-page cinema-checkout">
+          <button class="cinema-back" type="button" (click)="goBack()">
+            <span aria-hidden="true">←</span> {{ 'Selezione posti' | translate }}
+          </button>
+          <p class="cinema-eyebrow">{{ 'QUASI PRONTO' | translate }}</p>
+          <h1>{{ 'Completa la prenotazione' | translate }}</h1>
+          <div class="booking-summary">
+            <div class="summary-movie-art" [class]=" 'movie-art summary-movie-art ' + selectedMovie().posterClass" aria-hidden="true"></div>
+            <div>
+              <strong>{{ selectedMovie().title | translate }}</strong>
+              <span>{{ selectedDate() | translate }} · {{ selectedTime() }}</span>
+              <span>{{ selectedSeats().join(' · ') }}</span>
+            </div>
+          </div>
+          <div class="checkout-total">
+            <span>{{ 'Totale' | translate }}</span><strong>{{ formatPrice(total()) }}</strong>
+          </div>
+          <form class="cinema-checkout-form" (submit)="confirmBooking($event)">
+            <label>
+              {{ 'Nome e cognome' | translate }}
+              <input name="name" autocomplete="name" [placeholder]="'Il tuo nome' | translate" required />
+            </label>
+            <label>
+              {{ 'Indirizzo email' | translate }}
+              <input name="email" type="email" autocomplete="email" placeholder="nome@example.com" required />
+            </label>
+            <div class="demo-payment">
+              <span class="payment-card-icon" aria-hidden="true">▰</span>
+              <span><strong>{{ 'Pagamento sicuro' | translate }}</strong><small>{{ 'Solo simulazione · nessun addebito' | translate }}</small></span>
+              <span class="demo-tag">DEMO</span>
+            </div>
+            <button class="cinema-primary" type="submit">
+              {{ 'Conferma e prenota' | translate }} <span aria-hidden="true">→</span>
+            </button>
+            <p class="demo-note">{{ 'I dati non vengono inviati né salvati.' | translate }}</p>
+          </form>
+        </div>
+      }
+
+      @case ('tickets') {
+        <div class="cinema-page cinema-tickets">
+          @if (ticket(); as bookedTicket) {
+            <p class="cinema-eyebrow">{{ 'PRENOTAZIONE CONFERMATA' | translate }}</p>
+            <h1>{{ 'Il tuo biglietto è pronto.' | translate }}</h1>
+            <p class="ticket-intro">{{ 'Mostra questo biglietto all’ingresso del cinema.' | translate }}</p>
+            <article class="ticket-card">
+              <div class="ticket-card-top">
+                <div class="movie-art ticket-art" [class]=" 'movie-art ticket-art ' + bookedTicket.movie.posterClass" aria-hidden="true"></div>
+                <div>
+                  <p class="cinema-eyebrow">{{ 'CINECLUB · BIGLIETTO' | translate }}</p>
+                  <h2>{{ bookedTicket.movie.title | translate }}</h2>
+                  <span>{{ bookedTicket.movie.genre | translate }} · {{ bookedTicket.movie.duration }}</span>
+                </div>
+              </div>
+              <div class="ticket-dash"></div>
+              <div class="ticket-details">
+                <span><small>{{ 'GIORNO' | translate }}</small><strong>{{ bookedTicket.date | translate }}</strong></span>
+                <span><small>{{ 'ORARIO' | translate }}</small><strong>{{ bookedTicket.time }}</strong></span>
+                <span><small>{{ 'POSTI' | translate }}</small><strong>{{ bookedTicket.seats.join(', ') }}</strong></span>
+              </div>
+              <div class="ticket-code">
+                <span class="ticket-barcode" aria-hidden="true"></span>
+                <span><small>{{ 'CODICE PRENOTAZIONE' | translate }}</small><strong>{{ bookedTicket.code }}</strong></span>
+              </div>
+              <p class="ticket-venue">{{ 'Cinema Aurora · Sala 4' | translate }}</p>
+            </article>
+            <button class="cinema-secondary" type="button" (click)="showHome()">{{ 'Torna alla home' | translate }}</button>
+          } @else {
+            <div class="empty-tickets">
+              <span class="empty-ticket-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M8 13h32v7a5 5 0 0 0 0 10v7H8v-7a5 5 0 0 0 0-10zM28 16v4m0 4v4m0 4v4" /></svg>
+              </span>
+              <p class="cinema-eyebrow">{{ 'I TUOI BIGLIETTI' | translate }}</p>
+              <h1>{{ 'La prossima storia ti aspetta.' | translate }}</h1>
+              <p>{{ 'I biglietti acquistati appariranno qui, pronti da mostrare all’ingresso.' | translate }}</p>
+              <button class="cinema-primary" type="button" (click)="showFilms()">
+                {{ 'Scopri i film' | translate }} <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          }
+        </div>
+      }
+
+      @case ('profile') {
+        <div class="cinema-page cinema-profile">
+          <p class="cinema-eyebrow">{{ 'IL TUO SPAZIO' | translate }}</p>
+          <h1>{{ 'Ciao, Matteo.' | translate }}</h1>
+          <div class="member-card">
+            <span class="member-monogram">M</span>
+            <span><small>{{ 'MEMBRO DAL 2024' | translate }}</small><strong>{{ 'Cineclub Premiere' | translate }}</strong></span>
+            <span class="member-star" aria-hidden="true">✦</span>
+          </div>
+          <div class="profile-stat">
+            <span>{{ 'I tuoi biglietti' | translate }}</span>
+            <button type="button" (click)="showTickets()">{{ ticket() ? '1' : '0' }} <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="profile-stat">
+            <span>{{ 'Cinema preferito' | translate }}</span>
+            <strong>{{ 'Cinema Aurora' | translate }}</strong>
+          </div>
+          <p class="profile-demo">{{ 'Profilo dimostrativo · nessun dato personale salvato' | translate }}</p>
+        </div>
+      }
+    }
+  </main>
+
+  <nav class="cinema-tabs" [attr.aria-label]="'Navigazione dell’app cinema' | translate">
+    <button type="button" [class.active]="activeTab() === 'home'" (click)="showHome()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" /></svg>
+      <span>{{ 'Home' | translate }}</span>
+    </button>
+    <button type="button" [class.active]="activeTab() === 'films'" (click)="showFilms()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4" /></svg>
+      <span>{{ 'Film' | translate }}</span>
+    </button>
+    <button type="button" [class.active]="activeTab() === 'tickets'" (click)="showTickets()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 9v2m0 3v2" /></svg>
+      <span>{{ 'Biglietti' | translate }}</span>
+    </button>
+    <button type="button" [class.active]="activeTab() === 'profile'" (click)="showProfile()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+      <span>{{ 'Profilo' | translate }}</span>
+    </button>
+  </nav>
+</div>

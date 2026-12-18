@@ -17,11 +17,18 @@
     <div
       class="preview-window"
       [class.image-only]="prototype === 'showImage'"
-      [class.mobile-app-preview]="prototype === 'flutterCommerce'"
+      [class.mobile-app-preview]="prototype === 'flutterCommerce' || prototype === 'flutterCinema'"
     >
-      @if (prototype === 'flutterCommerce') {
+      @if (prototype === 'flutterCommerce' || prototype === 'flutterCinema') {
         <div class="phone-stage">
-          <div class="phone-frame" role="group" [attr.aria-label]="'Anteprima iPhone dell’app e-commerce' | translate">
+          <div
+            class="phone-frame"
+            role="group"
+            [attr.aria-label]="
+              (prototype === 'flutterCinema' ? 'Anteprima iPhone dell’app cinema' : 'Anteprima iPhone dell’app e-commerce')
+                | translate
+            "
+          >
             <span class="phone-side-button phone-side-button-left" aria-hidden="true"></span>
             <span class="phone-side-button phone-side-button-right" aria-hidden="true"></span>
             <div class="phone-screen">
@@ -46,49 +53,55 @@
                 </span>
               </div>
               <span class="phone-dynamic-island" aria-hidden="true"></span>
-              <app-ecommerce #flutterStore class="app-flutter-commerce" />
-              <nav class="phone-tab-bar" [attr.aria-label]="'Navigazione dell’app' | translate">
-                <button
-                  type="button"
-                  [class.active]="activeAppTab() === 'home'"
-                  (click)="activeAppTab.set('home'); flutterStore.closeOverlays(); flutterStore.navigateToSection($event, 'shop-top', 'Tutti')"
-                >
-                  <span class="tab-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" /></svg>
-                  </span>
-                  <span>{{ 'Home' | translate }}</span>
-                </button>
-                <button
-                  type="button"
-                  [class.active]="activeAppTab() === 'catalog'"
-                  (click)="activeAppTab.set('catalog'); flutterStore.navigateToSection($event, 'collection', 'Tutti')"
-                >
-                  <span class="tab-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
-                  </span>
-                  <span>{{ 'Catalogo' | translate }}</span>
-                </button>
-                <button
-                  type="button"
-                  [class.active]="activeAppTab() === 'cart'"
-                  (click)="activeAppTab.set('cart'); flutterStore.openCart()"
-                >
-                  <span class="tab-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L21 8H6" /><circle cx="9.5" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>
-                  </span>
-                  <span>{{ 'Carrello' | translate }}</span>
-                </button>
-                <button
-                  type="button"
-                  [class.active]="activeAppTab() === 'info'"
-                  (click)="activeAppTab.set('info'); flutterStore.navigateToSection($event, 'story')"
-                >
-                  <span class="tab-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
-                  </span>
-                  <span>{{ 'Info' | translate }}</span>
-                </button>
-              </nav>
+              @if (prototype === 'flutterCommerce') {
+                <app-ecommerce #flutterStore class="app-flutter-commerce" />
+                <nav class="phone-tab-bar" [attr.aria-label]="'Navigazione dell’app' | translate">
+                  <button
+                    type="button"
+                    [class.active]="activeAppTab() === 'home'"
+                    (click)="activeAppTab.set('home'); flutterStore.closeOverlays(); flutterStore.navigateToSection($event, 'shop-top', 'Tutti')"
+                  >
+                    <span class="tab-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" /></svg>
+                    </span>
+                    <span>{{ 'Home' | translate }}</span>
+                  </button>
+                  <button
+                    type="button"
+                    [class.active]="activeAppTab() === 'catalog'"
+                    (click)="activeAppTab.set('catalog'); flutterStore.navigateToSection($event, 'collection', 'Tutti')"
+                  >
+                    <span class="tab-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
+                    </span>
+                    <span>{{ 'Catalogo' | translate }}</span>
+                  </button>
+                  <button
+                    type="button"
+                    [class.active]="activeAppTab() === 'cart'"
+                    (click)="activeAppTab.set('cart'); flutterStore.openCart()"
+                  >
+                    <span class="tab-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L21 8H6" /><circle cx="9.5" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>
+                    </span>
+                    <span>{{ 'Carrello' | translate }}</span>
+                  </button>
+                  <button
+                    type="button"
+                    [class.active]="activeAppTab() === 'info'"
+                    (click)="activeAppTab.set('info'); flutterStore.navigateToSection($event, 'story')"
+                  >
+                    <span class="tab-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
+                    </span>
+                    <span>{{ 'Info' | translate }}</span>
+                  </button>
+                </nav>
+              } @else {
+                @defer (on immediate) {
+                  <app-cinema />
+                }
+              }
               <div class="phone-home-area" aria-hidden="true"><span></span></div>
             </div>
           </div>

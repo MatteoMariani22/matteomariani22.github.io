@@ -119,12 +119,6 @@ h2 span,
   animation: skills-carousel-scroll 80s linear infinite;
 }
 
-@media (hover: hover) {
-  .skills-carousel-viewport:hover .skills-carousel-track {
-    animation-play-state: paused;
-  }
-}
-
 .skills-carousel-group {
   --skills-carousel-gap: clamp(1.5rem, 3vw, 2.75rem);
 

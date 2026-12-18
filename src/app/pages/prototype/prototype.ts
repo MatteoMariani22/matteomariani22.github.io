@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Header } from '../../components/header/header';
 import { Footer } from '../../components/footer/footer';
 import { Ecommerce } from '../ecommerce/ecommerce';
+import { Cinema } from '../cinema/cinema';
 import { RealEstate } from '../real-estate/real-estate';
 import { UsedCars } from '../used-cars/used-cars';
 import { TranslatePipe } from '../../i18n/language';
@@ -10,7 +11,7 @@ import { TranslatePipe } from '../../i18n/language';
 @Component({
   selector: 'app-prototype',
   standalone: true,
-  imports: [Header, Footer, Ecommerce, RealEstate, UsedCars, TranslatePipe],
+  imports: [Header, Footer, Ecommerce, Cinema, RealEstate, UsedCars, TranslatePipe],
   templateUrl: './prototype.html',
   styleUrl: './prototype.scss',
 })
@@ -32,7 +33,7 @@ export class Prototype {
 
   constructor() {
     afterNextRender(() => {
-      if (this.prototype !== 'flutterCommerce') {
+      if (this.prototype !== 'flutterCommerce' && this.prototype !== 'flutterCinema') {
         return;
       }
 

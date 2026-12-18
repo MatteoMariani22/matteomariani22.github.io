@@ -59,12 +59,12 @@ export const routes: Routes = [
     path: 'prototypes/flutter-cinema',
     component: Prototype,
     data: {
-      urlexample: 'flutter.cinema-booking.it',
+      urlexample: 'Cinema app demo',
       title: 'Flutter Cinema Booking',
-      eyebrow: 'Hybrid app prototype',
-      description: 'A hybrid app prototype for movie discovery, seat selection, reservations, and ticket pickup.',
+      eyebrow: 'Prototipo app Flutter',
+      description: 'Un’app mobile per scoprire film, scegliere lo spettacolo e i posti, prenotare e consultare i biglietti.',
       index: '05',
-      prototype: 'workInProgress',
+      prototype: 'flutterCinema',
     },
   },
   {

@@ -95,6 +95,10 @@
   z-index: 2;
 }
 
+.phone-status-bar > * {
+  transform: translateY(3px);
+}
+
 .phone-status-icons {
   align-items: center;
   display: flex;
@@ -130,13 +134,14 @@
   height: 1.2rem;
   left: 50%;
   position: absolute;
-  top: 0.45rem;
+  top: 0.65rem;
   transform: translateX(-50%);
   width: 5rem;
   z-index: 3;
 }
 
-.phone-screen app-ecommerce {
+.phone-screen app-ecommerce,
+.phone-screen app-cinema {
   flex: 1 1 auto;
   height: auto;
   min-height: 0;
