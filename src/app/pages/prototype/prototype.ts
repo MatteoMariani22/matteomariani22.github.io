@@ -3,10 +3,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Header } from '../../components/header/header';
 import { Footer } from '../../components/footer/footer';
 import { Ecommerce } from '../ecommerce/ecommerce';
-import { Cinema } from '../cinema/cinema';
 import { RealEstate } from '../real-estate/real-estate';
 import { UsedCars } from '../used-cars/used-cars';
 import { TranslatePipe } from '../../i18n/language';
+import { Cinema } from '../cinema/cinema';
 
 @Component({
   selector: 'app-prototype',
