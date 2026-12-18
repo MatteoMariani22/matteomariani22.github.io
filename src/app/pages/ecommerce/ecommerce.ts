@@ -245,7 +245,8 @@ export class Ecommerce {
 
     const host: HTMLElement = this.host.nativeElement;
     const shop = host.querySelector<HTMLElement>('.shop');
-    const target = shop?.querySelector<HTMLElement>(`#${sectionId}`);
+    const target =
+      shop?.id === sectionId ? shop : shop?.querySelector<HTMLElement>(`#${sectionId}`);
 
     if (!shop || !target) {
       return;

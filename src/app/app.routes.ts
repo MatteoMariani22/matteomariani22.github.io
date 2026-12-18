@@ -47,12 +47,12 @@ export const routes: Routes = [
     path: 'prototypes/flutter-commerce',
     component: Prototype,
     data: {
-      urlexample: 'flutter.e-commerce.it',
+      urlexample: 'Flutter app demo',
       title: 'Flutter E-commerce App',
-      eyebrow: 'Hybrid app prototype',
-      description: 'An Amazon-inspired hybrid shopping app with a product catalog, search, favorites, and cart.',
+      eyebrow: 'Prototipo app Flutter',
+      description: 'Un’app e-commerce mobile con catalogo prodotti, categorie, carrello e checkout demo.',
       index: '04',
-      prototype: 'workInProgress',
+      prototype: 'flutterCommerce',
     },
   },
   {
